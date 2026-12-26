@@ -2,7 +2,7 @@
 import { Image } from "astro:assets";
 import Base from "../layouts/Base.astro";
 import Peninsula from "../components/Peninsula.astro";
-import { tests, reopen, gui, repo } from "../lib/network";
+import { tests, reopen, gui, dialogs, repo } from "../lib/network";
 import hero from "../assets/hero.jpg";
 import dispatchArt from "../assets/dispatch-art.jpg";
 import billingArt from "../assets/billing-art.jpg";
@@ -110,9 +110,10 @@ const papers = [
         <dl>
           <div><dt>{tests.passed}/{tests.total}</dt><dd>automated tests on a new data file</dd></div>
           <div><dt>{reopen.passed}/{reopen.total}</dt><dd>checks after closing and reopening it</dd></div>
-          <div><dt>{gui.filter((g) => g.passed).length}/{gui.length}</dt><dd>checks in the running window: clicks, keyboard, reset and the whole tour (before the latest fixes)</dd></div>
+          <div><dt>{gui.filter((g) => g.passed).length}/{gui.length}</dt><dd>checks in the running window: clicks, keyboard, reset and the whole tour</dd></div>
+          <div><dt>{dialogs.filter((d) => d.passed).length}/{dialogs.length}</dt><dd>dialog, list and double-click checks</dd></div>
         </dl>
-        <p class="limits">Not tested: Windows, client/server and a standalone application. One double-click problem is open. <a href={repo + "/blob/main/docs/LIMITATIONS.md"}>All limitations</a></p>
+        <p class="limits">Not tested: Windows, client/server and a standalone application. <a href={repo + "/blob/main/docs/LIMITATIONS.md"}>All limitations</a></p>
       </div>
     </section>
 

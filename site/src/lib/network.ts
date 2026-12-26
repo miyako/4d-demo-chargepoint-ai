@@ -15,4 +15,5 @@ const read = (f: string) => JSON.parse(readFileSync(root + "Evidence/" + f, "utf
 export const tests = read("test-results.json");
 export const reopen = read("reopen-results.json");
 export const gui = read("gui-clicks.json");
+export const dialogs = read("dialogs.json");
 export const repo = "https://github.com/miyako/4d-demo-chargepoint-ai";

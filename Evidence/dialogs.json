@@ -47,7 +47,7 @@
 	{
 		"action": "Double-click an attention line opens Dispatch",
 		"passed": true,
-		"result": " row none, page 4"
+		"result": "page 4, posted 2 time(s)"
 	},
 	{
 		"action": "Cancel work: Escape keeps it",
@@ -92,7 +92,7 @@
 	{
 		"action": "Issue invoices: Return issues the run",
 		"passed": true,
-		"result": "BR-0004: 16 invoice(s), £20,667.54 net."
+		"result": "BR-0004: 16 invoice(s), £19,870.15 net."
 	},
 	{
 		"action": "Record a part payment",
@@ -121,18 +121,18 @@
 	},
 	{
 		"action": "Double-click a supplier bill lists its sessions",
-		"passed": false,
-		"result": "TDL-BAR-1035 is now disputed. row set, page 6"
+		"passed": true,
+		"result": "page 7, posted 3 time(s)"
 	},
 	{
 		"action": "Double-click another supplier bill",
-		"passed": false,
-		"result": " row set, page 6"
+		"passed": true,
+		"result": "page 7, posted 1 time(s)"
 	},
 	{
 		"action": "Double-click a search result opens it",
 		"passed": true,
-		"result": " row set, page 4"
+		"result": "page 4, posted 1 time(s)"
 	},
 	{
 		"action": "Save a search under a typed name",
@@ -142,7 +142,7 @@
 	{
 		"action": "Double-click a ranked station opens the map",
 		"passed": true,
-		"result": "Taken offline. row set, page 1"
+		"result": "page 1, posted 1 time(s)"
 	},
 	{
 		"action": "Draft a tariff",
@@ -166,7 +166,7 @@
 	},
 	{
 		"action": "Reset: the typed word rebuilds",
-		"passed": false,
+		"passed": true,
 		"result": ""
 	}
 ]

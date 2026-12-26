@@ -22,7 +22,7 @@
 	{
 		"action": "Reset demonstration data",
 		"passed": true,
-		"result": "17296 sessions"
+		"result": "17599 sessions"
 	},
 	{
 		"action": "Tour: charger repaired and back in service",
@@ -42,6 +42,6 @@
 	{
 		"action": "Tour: month closed, released sessions invoiced",
 		"passed": true,
-		"result": "16 invoices"
+		"result": "16 invoices, 135 of 136 Kestrel sessions, 1 still held for their readings"
 	}
 ]

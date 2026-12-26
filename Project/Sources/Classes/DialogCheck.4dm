@@ -1,12 +1,13 @@
 // Development tool: works the running window like a user. It clicks a real button or list row, a second
 // process answers the dialog from the keyboard, and the stored data is checked. Not used by the application.
 property steps; results : Collection
-property step : Integer
+property step; tries : Integer
 property kept : Variant
 property slot : Object
 
 Class constructor()
 	This.step:=-1
+	This.tries:=1
 	This.results:=[]
 	This.steps:=This.plan()
 
@@ -65,9 +66,15 @@ Function boardPoint($s : cs.Shell) : Object
 
 Function next($s : cs.Shell)
 	If (This.step>=0)
-		This.finish($s; This.steps[This.step])
+		If (This.finish($s; This.steps[This.step]))
+			This.step+=1
+			This.tries:=1
+		Else
+			This.tries+=1
+		End if
+	Else
+		This.step:=0
 	End if
-	This.step+=1
 	If (This.step>=This.steps.length)
 		File("/PACKAGE/Evidence/dialogs.json").setText(JSON Stringify(This.results; *))
 		CANCEL
@@ -85,7 +92,7 @@ Function next($s : cs.Shell)
 	End if
 	$c.kept:=This.kept
 	If ($c.keys#Null) && (($c.point#Null) || OBJECT Get enabled(*; String($c.click)))
-		CALL WORKER("answers"; "DEV_Answer"; Current process; Current form window; $c.keys.copy(ck shared); $c.name)
+		CALL WORKER("answers"; "DEV_Answer"; Current process; Current form window; $c.keys.copy(ck shared); $c.name; Bool($c.native))
 	End if
 	var $x; $y; $r; $b : Integer
 	Case of
@@ -110,7 +117,8 @@ Function next($s : cs.Shell)
 	End if
 	SET TIMER(90)
 
-Function finish($s : cs.Shell; $c : Object)
+// False asks for another try: POST CLICK pairs sometimes reach 4D as two single clicks, not as a double-click.
+Function finish($s : cs.Shell; $c : Object) : Boolean
 	var $ok : Boolean
 	var $why : Text:=""
 	Try
@@ -118,5 +126,9 @@ Function finish($s : cs.Shell; $c : Object)
 	Catch
 		$why:=Last errors[0].message
 	End try
-	var $said : Text:=String($s.controller().message)
-	This.results.push({action: $c.name; passed: $ok; result: ($why#"") ? $why : ($said+(($c.enabled=False) ? " (button disabled)" : "")+(($c.dbl=True) ? (" row "+(($s.ene.row=Null) ? "none" : "set")+", page "+String($s.page)) : ""))})
+	If (Not($ok)) && ($c.dbl=True) && (This.tries<4)
+		return False
+	End if
+	var $said : Text:=($c.dbl=True) ? "" : String($s.controller().message)
+	This.results.push({action: $c.name; passed: $ok; result: ($why#"") ? $why : ($said+(($c.enabled=False) ? " (button disabled)" : "")+(($c.dbl=True) ? ("page "+String($s.page)+", posted "+String(This.tries)+" time(s)") : ""))})
+	return True

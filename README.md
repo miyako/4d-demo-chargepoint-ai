@@ -60,13 +60,12 @@ Compiles, runs the acceptance tests on a new data file, then reopens it. `Script
 | Form schema, form audits, language server, catalog DTD | static | pass; one advisory on the dialog's default button | 4D skills tools |
 | Live API calls | real runtime | 4/4 | [api-run.json](Evidence/api-run.json) |
 | PDFs | real runtime | 5 documents | [pdf-run.json](Evidence/pdf-run.json) |
-| Clicks, keyboard, reset and full tour | real window, posted by code | 9/9 at commit `2c7d492` | [gui-clicks.json](Evidence/gui-clicks.json) |
-| Same, after the later fixes | real window | reset and tour 5/5; the 4 click and keyboard checks need a rerun (the screen was locked) | [gui-clicks-rerun.json](Evidence/gui-clicks-rerun.json) |
-| Dialogs and double-clicks | real window, posted by code | 31/34; 2 failures are open, 1 needs a rerun (see [Limitations](docs/LIMITATIONS.md)) | [dialogs.json](Evidence/dialogs.json) |
+| Clicks, keyboard, reset and full tour | real window, posted by code | 9/9 | [gui-clicks.json](Evidence/gui-clicks.json) |
+| Dialogs and double-clicks | real window, posted by code | 34/34 (some double-clicks were posted again, see [Limitations](docs/LIMITATIONS.md)) | [dialogs.json](Evidence/dialogs.json) |
 | Compiled project file (`.4DZ`), same tests | automated, headless | 123/123 and 4/4 | [compiled-results.json](Evidence/compiled-results.json) |
-| Print preview, invoice and work order | real runtime | opens in macOS Preview; pages not looked at | observed, not recorded |
+| Print preview, five documents | real window, viewed | opens in macOS Preview with the right pages | observed, not recorded |
 | Normal launch, new and existing data | real runtime | window opens | observed, not recorded |
-| File pickers | — | **not tested** | |
+| Save panel for CSV | real window, viewed | opens with the right name; **saving through it not tested** | observed, not recorded |
 | Windows, client/server, standalone application | — | **not tested** | |
 
 ## Documentation
@@ -74,17 +73,17 @@ Compiles, runs the acceptance tests on a new data file, then reopens it. `Script
 
 ## Tokens and work time
 <!-- metrics -->
-Model: Claude Opus 5.6 in Claude Code, one session, no subagents. Measured from the session transcript at 2026-12-26 21:57 UTC with [Scripts/usage.py](Scripts/usage.py).
+Model: Claude Opus 5.6 in Claude Code, one session, no subagents. Measured from the session transcript at 2026-12-26 22:09 UTC with [Scripts/usage.py](Scripts/usage.py).
 
 | Tokens | Whole session |
 |---|---:|
-| Input, uncached | 228 |
-| Input, written to cache | 1,056,885 |
-| Input, read from cache | 24,964,346 |
-| Output | 287,709 |
-| **Total** | **26,309,168** |
+| Input, uncached | 256 |
+| Input, written to cache | 1,081,504 |
+| Input, read from cache | 28,668,672 |
+| Output | 298,804 |
+| **Total** | **30,049,236** |
 
-**Work time:** about 82 minutes, including tool runs and excluding waits for the next instruction. The session covers a short OpenRouter check and the whole assignment.
+**Work time:** about 94 minutes, including tool runs and excluding waits for the next instruction. The session covers a short OpenRouter check and the whole assignment.
 
 Not counted: requests after the measurement, and the automatic summary of the conversation if the transcript does not log it.
 <!-- /metrics -->
