@@ -74,17 +74,17 @@ Compiles, runs the acceptance tests on a new data file, then reopens it. `Script
 
 ## Tokens and work time
 <!-- metrics -->
-Model: Claude Opus 5.6 in Claude Code, one session, no subagents. Measured from the session transcript at 2026-12-26 22:09 UTC with [Scripts/usage.py](Scripts/usage.py).
+Model: Claude Opus 5.6 in Claude Code, one session, no subagents. Measured from the session transcript after its last reply at 2026-12-26 22:11 UTC with [Scripts/usage.py](Scripts/usage.py).
 
 | Tokens | Whole session |
 |---|---:|
-| Input, uncached | 256 |
-| Input, written to cache | 1,081,504 |
-| Input, read from cache | 28,668,672 |
-| Output | 298,804 |
-| **Total** | **30,049,236** |
+| Input, uncached | 260 |
+| Input, written to cache | 1,083,636 |
+| Input, read from cache | 29,372,888 |
+| Output | 299,496 |
+| **Total** | **30,756,280** |
 
-**Work time:** about 94 minutes, including tool runs and excluding waits for the next instruction. The session covers a short OpenRouter check and the whole assignment.
+**Work time:** about 96 minutes, including tool runs and excluding waits for the next instruction. The session covers a short OpenRouter check and the whole assignment.
 
 Not counted: requests after the measurement, and the automatic summary of the conversation if the transcript does not log it.
 <!-- /metrics -->
