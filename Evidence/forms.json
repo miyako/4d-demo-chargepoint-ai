@@ -1,0 +1,34 @@
+[
+	{
+		"form": "Shell",
+		"objects": 246
+	},
+	{
+		"form": "Ask",
+		"objects": 13
+	},
+	{
+		"form": "DocHead",
+		"objects": 7
+	},
+	{
+		"form": "DocSection",
+		"objects": 1
+	},
+	{
+		"form": "DocRow",
+		"objects": 8
+	},
+	{
+		"form": "DocCheck",
+		"objects": 5
+	},
+	{
+		"form": "DocFig",
+		"objects": 1
+	},
+	{
+		"form": "DocFoot",
+		"objects": 3
+	}
+]

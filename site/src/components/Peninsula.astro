@@ -1,0 +1,60 @@
+---
+import { geo, stations } from "../lib/network";
+const { interactive = true } = Astro.props;
+const plugs: Record<string, string> = {
+  Hub: "300 kW and 150 kW rapid, plus two 22 kW posts",
+  Depot: "150 kW rapid pair, plus two 22 kW posts",
+  Destination: "50 kW rapid, plus two 22 kW posts",
+  Street: "Four 22 kW posts",
+};
+---
+<div class="peninsula">
+  <svg viewBox={`0 0 ${geo.width} ${geo.height}`} role="group" aria-label="Map of Cornwall and Devon with the 30 fictional charging stations">
+    <path d={geo.land} class="land" />
+    <path d={geo.roads} class="roads" />
+    {stations.map((s) => (
+      <g class="stop" tabindex={interactive ? 0 : undefined} role={interactive ? "button" : undefined} aria-label={interactive ? `${s.name}, ${s.type}` : undefined}
+        data-name={s.name} data-meta={`${s.type} in ${s.town}`} data-plugs={plugs[s.type]}>
+        <circle cx={s.x} cy={s.y} r="22" class="hit" />
+        <circle cx={s.x} cy={s.y} r={s.type === "Hub" ? 11 : 7.5} class={s.type === "Hub" ? "dot hub" : "dot"} />
+      </g>
+    ))}
+  </svg>
+  {interactive && (
+    <div class="card" aria-live="polite">
+      <strong data-f="name">Bodmin Moor Hub</strong>
+      <span data-f="meta">Hub in Bodmin</span>
+      <span data-f="plugs">{plugs.Hub}</span>
+    </div>
+  )}
+  <small>Base map © OpenStreetMap contributors, ODbL 1.0</small>
+</div>
+<script>
+  for (const map of document.querySelectorAll(".peninsula")) {
+    const card = map.querySelector(".card");
+    if (!card) continue;
+    const stops = [...map.querySelectorAll<SVGGElement>(".stop")];
+    const show = (stop: SVGGElement) => {
+      stops.forEach((s) => s.classList.toggle("on", s === stop));
+      for (const f of ["name", "meta", "plugs"]) card.querySelector(`[data-f=${f}]`)!.textContent = stop.dataset[f] ?? "";
+    };
+    for (const stop of stops) for (const type of ["pointerenter", "focus", "click"]) stop.addEventListener(type, () => show(stop));
+    show(stops.find((s) => s.dataset.name === "Bodmin Moor Hub") ?? stops[0]);
+  }
+</script>
+<style>
+  .peninsula { position: relative; }
+  svg { width: 100%; height: auto; display: block; overflow: hidden; }
+  .land { fill: var(--sand-light); }
+  .roads { fill: none; stroke: #c9b492; stroke-width: 2.4; }
+  .hit { fill: transparent; }
+  .dot { fill: var(--violet); stroke: #fff; stroke-width: 2.5; }
+  .hub { fill: var(--amber); }
+  .stop { cursor: pointer; outline: none; }
+  .stop.on .dot { stroke: var(--indigo); stroke-width: 5; }
+  .stop:focus-visible .dot { stroke: #fff; stroke-width: 7; }
+  .card { position: absolute; left: 0; top: 4%; width: min(17rem, 46%); display: grid; gap: .2rem; background: var(--paper); color: var(--indigo); padding: 1rem 1.1rem; border-radius: 12px; font-size: .92rem; }
+  .card strong { font-family: var(--display); font-size: 1.25rem; }
+  small { position: absolute; right: 0; bottom: 0; font-size: .75rem; }
+  @media (max-width: 640px) { .card { position: static; width: 100%; margin-top: 1rem; } small { position: static; display: block; margin-top: .6rem; } }
+</style>

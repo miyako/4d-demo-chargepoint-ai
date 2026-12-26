@@ -1,0 +1,206 @@
+---
+import { Image } from "astro:assets";
+import Base from "../layouts/Base.astro";
+import Peninsula from "../components/Peninsula.astro";
+import { tests, reopen, gui, repo } from "../lib/network";
+import hero from "../assets/hero.jpg";
+import dispatchArt from "../assets/dispatch-art.jpg";
+import billingArt from "../assets/billing-art.jpg";
+import network from "../../../docs/screenshots/network.png";
+import dispatch from "../../../docs/screenshots/dispatch.png";
+import tariffs from "../../../docs/screenshots/tariffs.png";
+import billing from "../../../docs/screenshots/billing.png";
+import energy from "../../../docs/screenshots/energy.png";
+import performance from "../../../docs/screenshots/performance-harbour.png";
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const w = [560, 900, 1360];
+const papers = [
+  ["invoice.pdf", "Invoice", "Charges by tariff band, VAT, and an annex of every session"],
+  ["energy-billing-report.pdf", "Energy and margin report", "Supplier bills against station meters and sales"],
+  ["station-performance.pdf", "Station performance", "Occupancy heat map and ranking"],
+  ["work-order.pdf", "Work order", "Fault history, safety checks and signatures"],
+  ["tariff-sheet.pdf", "Tariff sheet", "Prices through the day, with and without VAT"],
+];
+---
+<Base title="ChargePoint: a native 4D app for running an EV charging network" description="A desktop demonstration built in 4D: network map, tariff simulator, maintenance dispatch and energy billing for a fictional operator in Cornwall and Devon.">
+  <header class="hero">
+    <Image src={hero} alt="Illustration: charging points glow along the roads of a south-west English coast at dusk; one car is plugged in above the cliffs." widths={[800, 1400, 2200, 3061]} sizes="100vw" loading="eager" fetchpriority="high" class="art" />
+    <nav aria-label="Main">
+      <a href="#top" class="brand">ChargePoint</a>
+      <a href="#dispatch">Dispatch</a><a href="#tariffs">Tariffs</a><a href="#billing">Billing</a><a href="#build">How it was built</a>
+      <a href={repo}>GitHub</a>
+    </nav>
+    <div class="pitch" id="top">
+      <h1>Keep every charger earning</h1>
+      <p>ChargePoint is a native 4D desktop application for a regional charging operator. It handles faults, prices, invoices and energy bills from one map.</p>
+      <p class="go"><a class="btn" href={repo}>Get the project</a><a href={base + "ChargePoint-brochure.pdf"}>Brochure (PDF)</a></p>
+    </div>
+  </header>
+
+  <main>
+    <section class="sea">
+      <div class="wrap map">
+        <div>
+          <h2>Thirty stations between Penzance and Exeter</h2>
+          <p>The demonstration network is fictional; the towns, coast and roads are real. It comes with 136 connectors and 150 days of charging, so every screen has something to show from the first launch.</p>
+          <p class="key"><i class="hub"></i>Hub <i></i>Street, destination or depot</p>
+        </div>
+        <Peninsula />
+      </div>
+    </section>
+
+    <section class="wrap wide">
+      <Image src={network} alt="Network workspace: map of stations with free connectors, key figures, a station inspector and an attention list." widths={w} sizes="(max-width: 1200px) 94vw, 1160px" />
+      <p>The first screen answers where the trouble is and what to do next. Each line under “Needs attention” opens the place where it can be fixed.</p>
+    </section>
+
+    <section class="wrap pair" id="dispatch">
+      <div class="say">
+        <h2>The right person, in time</h2>
+        <p>A fault takes the connector out of service and raises a work order. The planner compares skills, shifts, existing visits and driving time, then books the earliest visit that works. Two dispatchers cannot fill the same gap.</p>
+        <Image src={dispatchArt} alt="Illustration: a technician repairs a charging cabinet beside a van on the moor." widths={[400, 800, 1152]} sizes="(max-width: 860px) 94vw, 400px" />
+      </div>
+      <Image src={dispatch} alt="Dispatch workspace: one day of six technicians on a time board, with the waiting jobs and a service record." widths={w} sizes="(max-width: 860px) 94vw, 740px" />
+    </section>
+
+    <section class="night" id="tariffs">
+      <div class="wrap">
+        <div class="cols">
+          <h2>Try the price before drivers see it</h2>
+          <p>Prices are versioned, and a published version never changes. A draft can be replayed against the last 90 days of recorded sessions to show its effect on energy, margin and each customer. How strongly drivers react is your assumption, and the screen says so.</p>
+        </div>
+        <Image src={tariffs} alt="Tariffs workspace: a price clock for weekdays and weekends, band editor and a simulation compared with recorded sessions." widths={w} sizes="(max-width: 1200px) 94vw, 1160px" />
+      </div>
+    </section>
+
+    <section class="wrap pair flip" id="billing">
+      <Image src={billing} alt="Billing workspace: customers to invoice, sessions held for a decision, invoices and their lines." widths={w} sizes="(max-width: 860px) 94vw, 740px" />
+      <div class="say">
+        <h2>Bill what was delivered</h2>
+        <p>Sessions with odd meter readings or a lapsed contract wait for a decision and a reason. Everything else is invoiced once, however often the run is repeated.</p>
+        <Image src={billingArt} alt="Illustration: a charging cable, an electricity meter, invoices and a balance scale on a desk." widths={[400, 800, 1152]} sizes="(max-width: 860px) 94vw, 400px" />
+      </div>
+    </section>
+
+    <section class="wrap duo">
+      <figure>
+        <Image src={energy} alt="Energy workspace: wholesale price and carbon forecast above a table of supplier bills compared with meters." widths={w} sizes="(max-width: 860px) 94vw, 570px" />
+        <figcaption><h3>Supplier bills against meters</h3>A bill more than 8 % away from the station meters needs a reason before it is approved. Live wholesale prices and a carbon forecast sit above it.</figcaption>
+      </figure>
+      <figure>
+        <Image src={performance} alt="Performance workspace in the dark Harbour night theme: station ranking, occupancy heat map and daily revenue." widths={w} sizes="(max-width: 860px) 94vw, 570px" />
+        <figcaption><h3>From a pattern to its sessions</h3>Click an hour or a bar to list the sessions behind it. Three themes, light or dark, change the screen but never the printed page.</figcaption>
+      </figure>
+    </section>
+
+    <section class="wrap papers">
+      <h2>Printed by the application</h2>
+      <ul>
+        {papers.map(([file, name, text]) => <li><a href={base + "samples/" + file}>{name}</a><span>{text}</span></li>)}
+      </ul>
+    </section>
+
+    <section class="mist" id="build">
+      <div class="wrap built">
+        <div>
+          <h2>Built from a brief by Claude</h2>
+          <p>Claude Opus 5.6 wrote the application, tests, documentation and this site from a short brief. It uses 4D’s own forms, ORDA, printing and HTTP client, with no plug-ins, web server or paid services.</p>
+          <p>The illustrations were generated with Gemini Nano Banana 3 through OpenRouter. The screenshots and PDFs come from the running application. <a href={repo + "#tokens-and-work-time"}>Tokens and work time</a> are in the README.</p>
+        </div>
+        <dl>
+          <div><dt>{tests.passed}/{tests.total}</dt><dd>automated tests on a new data file</dd></div>
+          <div><dt>{reopen.passed}/{reopen.total}</dt><dd>checks after closing and reopening it</dd></div>
+          <div><dt>{gui.filter((g) => g.passed).length}/{gui.length}</dt><dd>checks in the running window: clicks, keyboard, reset and the whole tour</dd></div>
+        </dl>
+        <p class="limits">Not tested: Windows, client/server and a built application. <a href={repo + "/blob/main/docs/LIMITATIONS.md"}>All limitations</a></p>
+      </div>
+    </section>
+
+    <section class="wrap run">
+      <h2>Open it in 4D</h2>
+      <ol>
+        <li>Clone the repository.</li>
+        <li>Open <code>Project/ChargePoint.4DProject</code> with 4D 21.3 LTS and choose a new data file.</li>
+        <li>Press <b>Guided tour</b> and repair a charger, test a tariff and close a month.</li>
+      </ol>
+      <p class="go"><a class="btn" href={repo}>Get the project</a></p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>A demonstration, not affiliated with or endorsed by ChargePoint, Inc. Peninsula Charging, its sites, staff and customers are invented.</p>
+      <p>Map data © OpenStreetMap contributors (ODbL 1.0). Prices: Elexon. Carbon: NESO Carbon Intensity (CC BY 4.0). Weather: Open-Meteo (CC BY 4.0).</p>
+    </div>
+  </footer>
+</Base>
+
+<style>
+  .wrap { width: min(1160px, 100% - 2.5rem); margin-inline: auto; }
+  main > section { padding-block: clamp(3.5rem, 8vw, 6.5rem); }
+  main > .wide, main > .duo { padding-top: 0; }
+  h2 { font-size: clamp(1.9rem, 4vw, 3rem); }
+  h3 { font-size: 1.3rem; margin-bottom: .3rem; }
+  .hero { position: relative; min-height: min(46rem, 94svh); display: flex; flex-direction: column; color: #fff; overflow: hidden; background: var(--indigo); }
+  .hero .art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 12% 50%; }
+  .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(35 27 69 / .5), transparent 46%); }
+  nav { position: relative; display: flex; flex-wrap: wrap; gap: .4rem 1.6rem; padding: 1.2rem max(1.25rem, (100% - 1160px) / 2); }
+  nav a { text-decoration: none; padding-block: .3rem; }
+  nav a:hover { text-decoration: underline; }
+  nav, .pitch { z-index: 1; }
+  .brand { font: 700 1.25rem var(--display); margin-right: auto; }
+  .pitch { position: relative; margin: auto 0; padding: 2rem max(1.25rem, (100% - 1160px) / 2) 3rem; }
+  .pitch > * { max-width: 21rem; }
+  h1 { font-size: clamp(2.9rem, 5.2vw, 4.7rem); line-height: .98; }
+  .pitch p { margin-top: 1.3rem; font-size: 1.15rem; color: #fff; }
+  .go { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.6rem; }
+  .btn { background: var(--indigo); color: #fff; text-decoration: none; padding: .75rem 1.3rem; border-radius: 10px; font-weight: 600; }
+  .btn:hover { background: var(--violet); }
+  .pitch .btn { background: #fff; color: var(--indigo); }
+  .pitch .btn:hover { background: var(--sand-light); }
+  .sea { background: #4d6683; color: #fff; }
+  .map { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr); gap: 3rem; align-items: center; }
+  .map p { margin-top: 1.2rem; }
+  .key i { display: inline-block; width: .85rem; height: .85rem; border-radius: 50%; background: var(--violet); border: 2px solid #fff; margin: 0 .35rem 0 .9rem; vertical-align: -1px; }
+  .key i.hub { background: var(--amber); margin-left: 0; }
+  .wide { position: relative; }
+  main > .wide { padding-top: clamp(2.5rem, 5vw, 4rem); padding-bottom: 0; }
+  .wide p { max-width: 38rem; margin-top: 1.4rem; font-size: 1.15rem; }
+  .wide img, .pair > img, .duo img { border-radius: 10px; box-shadow: 0 0 0 1px #d9d5ea; }
+  .pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.85fr); gap: 3rem; align-items: center; }
+  .flip { grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr); }
+  .say { display: grid; gap: 1.2rem; }
+  .say img { border-radius: 10px; }
+  .night { background: var(--indigo); color: #fff; }
+  .night img { border-radius: 10px; }
+  .cols { display: grid; grid-template-columns: 1fr 1.25fr; gap: 1.5rem 4rem; align-items: end; margin-bottom: 2.5rem; }
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+  figure { margin: 0; }
+  figcaption { margin-top: 1.1rem; }
+  main > .papers { padding-top: 0; }
+  .papers { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.85fr); gap: 3rem; }
+  .papers ul { list-style: none; margin: 0; padding: 0; }
+  .papers li { display: grid; grid-template-columns: 15rem 1fr; gap: .2rem 1.5rem; padding: .85rem 0; border-top: 1px solid #d9d5ea; }
+  .papers a { font-weight: 600; }
+  .papers span, .limits { color: var(--muted); }
+  .mist { background: var(--mist); }
+  .built { display: grid; grid-template-columns: 1.1fr 1fr; gap: 2rem 4rem; }
+  .built p { margin-top: 1rem; }
+  dl { margin: 0; display: grid; gap: 1.1rem; align-content: start; }
+  dl div { display: grid; grid-template-columns: 8.5rem 1fr; gap: 1rem; align-items: baseline; }
+  dt { font: 700 2.1rem/1 var(--display); font-variant-numeric: tabular-nums; color: var(--violet); }
+  dd { margin: 0; }
+  .built .limits { grid-column: 1 / -1; margin: 0; }
+  .run ol { margin: 1.4rem 0 1.8rem; padding-left: 1.3rem; display: grid; gap: .5rem; font-size: 1.15rem; }
+  code { font-size: .92em; background: var(--mist); padding: .1em .35em; border-radius: 5px; overflow-wrap: anywhere; }
+  footer { background: var(--indigo); color: #cfc9e6; font-size: .92rem; padding-block: 2.2rem; }
+  footer p + p { margin-top: .5rem; }
+  @media (max-width: 860px) {
+    .map, .pair, .flip, .cols, .duo, .papers, .built { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+    .flip .say { order: -1; }
+    .hero .art { object-position: 68% 50%; }
+    .hero::after { background: rgb(35 27 69 / .62); }
+    .papers li { grid-template-columns: 1fr; }
+    nav a:not(.brand):not(:last-child) { display: none; }
+  }
+</style>

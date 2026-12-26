@@ -1,0 +1,104 @@
+{
+	"$4d": {
+		"version": "1",
+		"kind": "form"
+	},
+	"width": 555,
+	"height": 20,
+	"windowTitle": "ChargePoint",
+	"destination": "detailScreen",
+	"windowSizingX": "fixed",
+	"windowSizingY": "fixed",
+	"rightMargin": 0,
+	"bottomMargin": 0,
+	"menuBar": "Menu Bar #1",
+	"pages": [
+		{
+			"objects": {}
+		},
+		{
+			"objects": {
+				"c1": {
+					"type": "input",
+					"left": 4,
+					"top": 4,
+					"width": 322,
+					"height": 14,
+					"dataSource": "Form.c1",
+					"fontSize": 9,
+					"enterable": false,
+					"borderStyle": "none",
+					"fill": "transparent",
+					"stroke": "#211E33",
+					"scrollbarVertical": "hidden",
+					"scrollbarHorizontal": "hidden",
+					"multiline": "no"
+				},
+				"c2": {
+					"type": "input",
+					"left": 334,
+					"top": 4,
+					"width": 70,
+					"height": 14,
+					"dataSource": "Form.c2",
+					"fontSize": 9,
+					"enterable": false,
+					"borderStyle": "none",
+					"fill": "transparent",
+					"stroke": "#211E33",
+					"scrollbarVertical": "hidden",
+					"scrollbarHorizontal": "hidden",
+					"multiline": "no"
+				},
+				"c3": {
+					"type": "input",
+					"left": 409,
+					"top": 4,
+					"width": 70,
+					"height": 14,
+					"dataSource": "Form.c3",
+					"fontSize": 9,
+					"enterable": false,
+					"borderStyle": "none",
+					"fill": "transparent",
+					"stroke": "#211E33",
+					"scrollbarVertical": "hidden",
+					"scrollbarHorizontal": "hidden",
+					"multiline": "no"
+				},
+				"c4": {
+					"type": "input",
+					"left": 484,
+					"top": 4,
+					"width": 70,
+					"height": 14,
+					"dataSource": "Form.c4",
+					"fontSize": 9,
+					"enterable": false,
+					"borderStyle": "none",
+					"fill": "transparent",
+					"stroke": "#211E33",
+					"scrollbarVertical": "hidden",
+					"scrollbarHorizontal": "hidden",
+					"multiline": "no"
+				},
+				"rule": {
+					"type": "line",
+					"left": 0,
+					"top": 19,
+					"width": 555,
+					"height": 0,
+					"stroke": "#D9D6E4",
+					"strokeWidth": 1
+				}
+			}
+		}
+	],
+	"markerHeader": 0,
+	"markerBody": 20,
+	"markerBreak": 20,
+	"markerFooter": 20,
+	"events": [
+		"onPrintingDetail"
+	]
+}

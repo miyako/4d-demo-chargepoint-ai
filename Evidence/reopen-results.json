@@ -1,0 +1,27 @@
+{
+	"results": [
+		{
+			"name": "reopen: corrected invoice and total persisted",
+			"passed": true,
+			"detail": "{\"number\":\"INV-2026-00067\",\"total\":2511.88,\"purchase\":\"GRN-KIN-1035\",\"invoices\":67,\"sessions\":17188,\"audits\":322}"
+		},
+		{
+			"name": "reopen: disputed supplier bill persisted",
+			"passed": true,
+			"detail": "GRN-KIN-1035"
+		},
+		{
+			"name": "reopen: record counts unchanged",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "reopen: seeding again changes nothing",
+			"passed": true,
+			"detail": ""
+		}
+	],
+	"failed": 0,
+	"total": 4,
+	"passed": 4
+}

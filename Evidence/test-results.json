@@ -1,0 +1,599 @@
+{
+	"results": [
+		{
+			"name": "seed: builds in one transaction",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "clock: epoch is a Monday",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "clock: 26 Dec 2026 is a Saturday",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "clock: winter UTC equals UK time",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "clock: summer UTC is one hour behind UK time",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "clock: summer time starts 29 Mar 2026 01:00 UTC",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "clock: UTC text round trip in July",
+			"passed": true,
+			"detail": "2026-07-15T12:00Z"
+		},
+		{
+			"name": "clock: malformed stamp is refused",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "clock: month start crosses the year",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "rating: energy split at the band boundary",
+			"passed": true,
+			"detail": "[{\"label\":\"Day\",\"price\":0.4,\"minutes\":30,\"kWh\":15,\"amount\":6},{\"label\":\"Peak\",\"price\":0.6,\"minutes\":30,\"kWh\":15,\"amount\":9}]"
+		},
+		{
+			"name": "rating: energy 15×0.40 + 15×0.60 = 15.00",
+			"passed": true,
+			"detail": "15"
+		},
+		{
+			"name": "rating: 10 % discount on energy only",
+			"passed": true,
+			"detail": "1.5"
+		},
+		{
+			"name": "rating: 40 idle minutes less 10 free = 3.00",
+			"passed": true,
+			"detail": "3"
+		},
+		{
+			"name": "rating: net 15.00 − 1.50 + 3.00 + 0.25 = 16.75",
+			"passed": true,
+			"detail": "16.75"
+		},
+		{
+			"name": "rating: Friday night into Saturday changes day kind",
+			"passed": true,
+			"detail": "[{\"label\":\"Peak\",\"price\":0.6,\"minutes\":30,\"kWh\":5,\"amount\":3},{\"label\":\"Weekend\",\"price\":0.3,\"minutes\":30,\"kWh\":5,\"amount\":1.5}]"
+		},
+		{
+			"name": "rating: idle time inside the grace period is free",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "rating: band energy adds up to the session",
+			"passed": true,
+			"detail": "9.997"
+		},
+		{
+			"name": "rating: an hour without a price is refused",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "money: two decimals and sign",
+			"passed": true,
+			"detail": "£1,234.50 −£3.00"
+		},
+		{
+			"name": "geography: Truro–Exeter is about 119 km in a straight line",
+			"passed": true,
+			"detail": "118.8921175877"
+		},
+		{
+			"name": "seed: 30 stations, 136 connectors",
+			"passed": true,
+			"detail": "136"
+		},
+		{
+			"name": "seed: running again changes nothing",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "seed: no orphan records over 15 relations",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "seed: no two sessions overlap on a connector",
+			"passed": true,
+			"detail": "0"
+		},
+		{
+			"name": "seed: meter readings are continuous",
+			"passed": true,
+			"detail": "0"
+		},
+		{
+			"name": "seed: bands, fees and net agree for every session",
+			"passed": true,
+			"detail": "0"
+		},
+		{
+			"name": "seed: every visit has a qualified, free technician",
+			"passed": true,
+			"detail": "0"
+		},
+		{
+			"name": "seed: connector states match sessions and faults",
+			"passed": true,
+			"detail": "0"
+		},
+		{
+			"name": "seed: all tariff versions price each hour once",
+			"passed": true,
+			"detail": "0"
+		},
+		{
+			"name": "network: availability is a share below 100 %",
+			"passed": true,
+			"detail": "0.9956396377996"
+		},
+		{
+			"name": "network: station revenue adds up to the sessions",
+			"passed": true,
+			"detail": "34369.64"
+		},
+		{
+			"name": "tariff: draft copies the six bands in force",
+			"passed": true,
+			"detail": "6"
+		},
+		{
+			"name": "tariff: a second draft is not created",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "tariff: published prices cannot be edited",
+			"passed": true,
+			"detail": "Published prices cannot be edited. Open a new draft version."
+		},
+		{
+			"name": "tariff: overlapping bands block publication",
+			"passed": true,
+			"detail": "Weekday 20:00 is priced 2 times."
+		},
+		{
+			"name": "tariff: a version cannot start in the past",
+			"passed": true,
+			"detail": "A new tariff must start in the future: sessions already rated keep their prices."
+		},
+		{
+			"name": "tariff: publication with future validity",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "tariff: old version until the start, new one after",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "tariff: recorded sessions keep their amounts",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "simulator: unchanged prices reproduce history",
+			"passed": true,
+			"detail": "17133.14 / 17133.1943694"
+		},
+		{
+			"name": "simulator: +10 % at elasticity −0.5 keeps 1.1^−0.5 of the energy",
+			"passed": true,
+			"detail": "0.9534625892456"
+		},
+		{
+			"name": "session: a lapsed contract cannot start a session",
+			"passed": true,
+			"detail": "Kestrel Couriers has no contract in force."
+		},
+		{
+			"name": "session: the refusal leaves the connector available",
+			"passed": true,
+			"detail": "Available"
+		},
+		{
+			"name": "session: start occupies the connector",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "session: a second session on the connector is refused",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "session: a fault cannot be reported mid-charge",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "session: zero energy is refused",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "session: stop rates, meters and frees",
+			"passed": true,
+			"detail": "{\"netAmount\":1.86,\"success\":true}"
+		},
+		{
+			"name": "session: stopping twice changes nothing",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "fault: connector out of use, order raised, 24 h due",
+			"passed": true,
+			"detail": "Faulted"
+		},
+		{
+			"name": "fault: the same fault is not opened twice",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "fault: a faulted connector cannot be returned by hand",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "dispatch: missing skill is refused",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "dispatch: outside the shift is refused",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "dispatch: the past is refused",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "dispatch: a valid visit is booked",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "dispatch: driving time counts as a clash",
+			"passed": true,
+			"detail": "Clashes with WO-00076 at Falmouth Docks Road (10:00–12:00, 198 min drive)."
+		},
+		{
+			"name": "dispatch: the suggestion is itself bookable",
+			"passed": true,
+			"detail": "{\"technicianID\":1,\"name\":\"Morwenna Hale\",\"startMin\":1570260,\"travelMin\":188,\"late\":false}"
+		},
+		{
+			"name": "conflict: a technician locked by another process",
+			"passed": true,
+			"detail": "Morwenna Hale is being scheduled by another user. Try again."
+		},
+		{
+			"name": "conflict: booking works once the lock is released",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "work order: completion needs arrival first",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "work order: repair of an open fault cannot be cancelled",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "work order: completion needs a result",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "work order: completion resolves the fault and frees the connector",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "work order: four audit entries",
+			"passed": true,
+			"detail": "4"
+		},
+		{
+			"name": "rollback: a failure after two writes leaves nothing",
+			"passed": true,
+			"detail": "Deliberate failure after two writes"
+		},
+		{
+			"name": "billing: meter, power and contract exceptions are held",
+			"passed": true,
+			"detail": "55"
+		},
+		{
+			"name": "billing: the current month cannot be billed",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "billing: release needs a reason",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "billing: one invoice per customer in the preview",
+			"passed": true,
+			"detail": "BR-0004: 16 invoice(s), £20,263.42 net."
+		},
+		{
+			"name": "billing: running the month again issues nothing",
+			"passed": true,
+			"detail": "Nothing left to bill for Nov 2026."
+		},
+		{
+			"name": "billing: held sessions stay unbilled",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "billing: lines, sessions, VAT and total agree on every invoice",
+			"passed": true,
+			"detail": "0 of 64"
+		},
+		{
+			"name": "billing: released sessions are billed, the monthly fee is not charged twice",
+			"passed": true,
+			"detail": "BR-0005: 1 invoice(s), £533.06 net."
+		},
+		{
+			"name": "billing: no session on two live invoices",
+			"passed": true,
+			"detail": "8373"
+		},
+		{
+			"name": "payment: more than the balance is refused",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "payment: a part payment keeps the invoice open",
+			"passed": true,
+			"detail": "629.67"
+		},
+		{
+			"name": "credit: refused once a payment exists",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "payment: the balance closes the invoice",
+			"passed": true,
+			"detail": "Paid"
+		},
+		{
+			"name": "payment: a paid invoice takes no more",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "credit: exact reversal, original marked",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "credit: the same sessions can be invoiced again",
+			"passed": true,
+			"detail": "BR-0006: 1 invoice(s), £2,093.23 net."
+		},
+		{
+			"name": "conflict: a stale invoice copy is refused",
+			"passed": true,
+			"detail": "{\"status\":2,\"statusText\":\"Stamp has changed\",\"success\":false}"
+		},
+		{
+			"name": "energy: the two inflated bills are flagged, no other",
+			"passed": true,
+			"detail": "2"
+		},
+		{
+			"name": "energy: approval outside tolerance needs a reason",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "energy: a dispute needs a reason",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "energy: disputed with a reason",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "energy: approval within tolerance",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "energy: an approved bill is final",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "search: total is complete although the list is capped",
+			"passed": true,
+			"detail": "17188"
+		},
+		{
+			"name": "search: seven combined criteria match a direct query",
+			"passed": true,
+			"detail": "20/20"
+		},
+		{
+			"name": "search: a work order number finds its order",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "search: a typed wildcard is not one",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "search: nothing found is an empty list",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "drill-down: the busiest hour has sessions behind it",
+			"passed": true,
+			"detail": "129"
+		},
+		{
+			"name": "export: formulas and quotes are neutralised",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "preferences: read back from the file",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "preferences: history is recent-first, unique, capped",
+			"passed": true,
+			"detail": "three,one"
+		},
+		{
+			"name": "preferences: a damaged file falls back to defaults",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "feeds: Elexon prices on half-hour slots",
+			"passed": true,
+			"detail": "49"
+		},
+		{
+			"name": "feeds: carbon forecast",
+			"passed": true,
+			"detail": "97"
+		},
+		{
+			"name": "feeds: hourly weather",
+			"passed": true,
+			"detail": "72"
+		},
+		{
+			"name": "feeds: OpenStreetMap points and areas",
+			"passed": true,
+			"detail": "460"
+		},
+		{
+			"name": "feeds: unexpected shapes give no rows",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "feeds: storing replaces rather than adds",
+			"passed": true,
+			"detail": "460"
+		},
+		{
+			"name": "feeds: a failed update keeps the stored copy",
+			"passed": true,
+			"detail": "460"
+		},
+		{
+			"name": "feeds: an unreachable host is reported, not raised",
+			"passed": true,
+			"detail": "No response from https://example.invalid/none"
+		},
+		{
+			"name": "documents: the invoice prints its stored total",
+			"passed": true,
+			"detail": "£3,041.48"
+		},
+		{
+			"name": "documents: a long invoice spans pages without losing rows",
+			"passed": true,
+			"detail": "10 pages"
+		},
+		{
+			"name": "documents: five types have content",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "pictures: heat map is well-formed with every clickable mark",
+			"passed": true,
+			"detail": "168"
+		},
+		{
+			"name": "pictures: map is well-formed with every clickable mark",
+			"passed": true,
+			"detail": "68"
+		},
+		{
+			"name": "pictures: board is well-formed with every clickable mark",
+			"passed": true,
+			"detail": "6"
+		},
+		{
+			"name": "pictures: tariff is well-formed with every clickable mark",
+			"passed": true,
+			"detail": "0"
+		},
+		{
+			"name": "pictures: series is well-formed with every clickable mark",
+			"passed": true,
+			"detail": "0"
+		},
+		{
+			"name": "pictures: empty series is well-formed with every clickable mark",
+			"passed": true,
+			"detail": "0"
+		},
+		{
+			"name": "pictures: text is escaped",
+			"passed": true,
+			"detail": "&lt;a &amp; b&gt;"
+		},
+		{
+			"name": "tour: nine steps, its fault is present",
+			"passed": true,
+			"detail": ""
+		}
+	],
+	"failed": 0,
+	"startedAt": "2026-12-26T15:50:50.113Z",
+	"total": 118,
+	"passed": 118,
+	"version": "2103"
+}

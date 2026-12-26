@@ -1,0 +1,11 @@
+[
+ {"title": "The network at a glance", "text": "Numbers are free connectors. Bodmin Moor Hub is amber: a rapid connector failed less than two hours before the data was built. Open it from the map.", "act": "Show Bodmin"},
+ {"title": "Send the right person", "text": "The fault raised a priority 1 work order. The planner checks skill, shift, other jobs and driving time, then picks the earliest visit.", "act": "Plan the visit"},
+ {"title": "Repair and return to service", "text": "Completing the work resolves the fault and frees the connector in one step. The tour records the visit at its planned times.", "act": "Record the repair"},
+ {"title": "Test a price before drivers see it", "text": "Copy the Rapid & Hub tariff, raise the weekday peak from 62p to 69p, and replay the last 30 days against it.", "act": "Draft and simulate"},
+ {"title": "From a pattern to its records", "text": "The heat map shows when connectors are occupied. Any hour opens the sessions behind it, ready to filter or export.", "act": "Open busiest hour"},
+ {"title": "Check what the supplier billed", "text": "Two bills exceed the station meters by far more than normal losses. A bill outside tolerance cannot be approved without a reason.", "act": "Dispute Launceston"},
+ {"title": "Clear what is held", "text": "Kestrel Couriers kept charging after their contract lapsed. Their sessions stay out of billing until someone decides, on the record.", "act": "Release Kestrel"},
+ {"title": "Close the month", "text": "One invoice per customer, each session billed once. Running the month again finds nothing left. Then try Preview or PDF on an invoice.", "act": "Issue invoices"},
+ {"title": "Done", "text": "You repaired a charger, tested a tariff, disputed a bill and closed a month. Search finds every step; Settings can rebuild the demonstration data.", "act": ""}
+]

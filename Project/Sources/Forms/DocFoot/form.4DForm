@@ -1,0 +1,75 @@
+{
+	"$4d": {
+		"version": "1",
+		"kind": "form"
+	},
+	"width": 555,
+	"height": 34,
+	"windowTitle": "ChargePoint",
+	"destination": "detailScreen",
+	"windowSizingX": "fixed",
+	"windowSizingY": "fixed",
+	"rightMargin": 0,
+	"bottomMargin": 0,
+	"menuBar": "Menu Bar #1",
+	"pages": [
+		{
+			"objects": {}
+		},
+		{
+			"objects": {
+				"rule": {
+					"type": "line",
+					"left": 0,
+					"top": 4,
+					"width": 555,
+					"height": 0,
+					"stroke": "#B9B4D0",
+					"strokeWidth": 1
+				},
+				"footer": {
+					"type": "input",
+					"left": 0,
+					"top": 8,
+					"width": 420,
+					"height": 24,
+					"dataSource": "Form.footer",
+					"fontSize": 8,
+					"enterable": false,
+					"borderStyle": "none",
+					"fill": "transparent",
+					"stroke": "#625E78",
+					"scrollbarVertical": "hidden",
+					"scrollbarHorizontal": "hidden",
+					"wordwrap": "normal",
+					"multiline": "yes"
+				},
+				"operator": {
+					"type": "input",
+					"left": 425,
+					"top": 8,
+					"width": 130,
+					"height": 12,
+					"dataSource": "Form.operator",
+					"fontSize": 8,
+					"enterable": false,
+					"borderStyle": "none",
+					"fill": "transparent",
+					"stroke": "#211E33",
+					"scrollbarVertical": "hidden",
+					"scrollbarHorizontal": "hidden",
+					"fontWeight": "bold",
+					"textAlign": "right",
+					"multiline": "no"
+				}
+			}
+		}
+	],
+	"markerHeader": 0,
+	"markerBody": 34,
+	"markerBreak": 34,
+	"markerFooter": 34,
+	"events": [
+		"onPrintingDetail"
+	]
+}

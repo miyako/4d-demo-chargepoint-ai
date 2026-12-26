@@ -1,0 +1,79 @@
+---
+import { Image } from "astro:assets";
+import Base from "../layouts/Base.astro";
+import Peninsula from "../components/Peninsula.astro";
+import { tests } from "../lib/network";
+import hero from "../assets/hero.jpg";
+import dispatchArt from "../assets/dispatch-art.jpg";
+import billingArt from "../assets/billing-art.jpg";
+import network from "../../../docs/screenshots/network.png";
+import dispatch from "../../../docs/screenshots/dispatch.png";
+import tariffs from "../../../docs/screenshots/tariffs.png";
+import billing from "../../../docs/screenshots/billing.png";
+import energy from "../../../docs/screenshots/energy.png";
+---
+<Base title="ChargePoint brochure" description="Four-page brochure for the ChargePoint 4D demonstration.">
+  <article class="sheet cover">
+    <Image src={hero} alt="" width={2400} loading="eager" class="art" />
+    <div class="copy"><h1>Keep every charger earning</h1><p>ChargePoint: a native 4D desktop application for running a regional EV charging network</p></div>
+  </article>
+
+  <article class="sheet tight">
+    <h2>One map, thirty stations</h2>
+    <p class="lead">See which connectors are free, faulty or offline, and open the problem from the same screen.</p>
+    <Image src={network} alt="Network workspace" width={1360} loading="eager" class="shot" />
+    <div class="row">
+      <div><h3>Send the right person</h3><p>The planner checks skill, shift, other visits and driving time, then books the earliest visit that works. Completing it returns the connector to service.</p></div>
+      <Image src={dispatchArt} alt="" width={800} loading="eager" />
+    </div>
+    <Image src={dispatch} alt="Dispatch workspace" width={1360} loading="eager" class="shot" />
+  </article>
+
+  <article class="sheet">
+    <h2>Prices you can test first</h2>
+    <p class="lead">Published tariffs never change. A draft can be replayed against recorded sessions to show its effect on energy, margin and each customer.</p>
+    <Image src={tariffs} alt="Tariffs workspace" width={1360} loading="eager" class="shot" />
+    <div class="row">
+      <div><h3>Bill what was delivered</h3><p>Odd meter readings and lapsed contracts wait for a decision. Every other session is invoiced once. Supplier bills are compared with the station meters before approval.</p></div>
+      <Image src={billingArt} alt="" width={800} loading="eager" />
+    </div>
+    <div class="two"><Image src={billing} alt="Billing workspace" width={1100} loading="eager" class="shot" /><Image src={energy} alt="Energy workspace" width={1100} loading="eager" class="shot" /></div>
+  </article>
+
+  <article class="sheet last">
+    <h2>A complete demonstration</h2>
+    <div class="mapbox"><Peninsula interactive={false} /></div>
+    <div class="facts">
+      <div><h3>Included</h3><ul><li>30 stations, 136 connectors, 150 days of sessions</li><li>Five printed documents, from invoice to tariff sheet</li><li>Live wholesale price, carbon, weather and map data</li><li>Three themes, light and dark</li><li>Nine-step tour on real records</li></ul></div>
+      <div><h3>Under the bonnet</h3><ul><li>Native 4D 21.3 LTS: ORDA, forms, printing, HTTP client</li><li>No plug-ins, web server or paid services</li><li>{tests.total} automated tests, all passing</li><li>Tested on macOS; Windows and client/server untested</li></ul></div>
+    </div>
+    <p class="link">miyako.github.io/4d-demo-chargepoint-ai</p>
+    <p class="fine">A demonstration, not affiliated with or endorsed by ChargePoint, Inc. The operator, sites, people and customers are invented. Illustrations generated with Gemini Nano Banana 3 through OpenRouter; screenshots come from the running application. Prices: Elexon. Carbon: NESO (CC BY 4.0). Weather: Open-Meteo (CC BY 4.0).</p>
+  </article>
+</Base>
+<style is:global>
+  @page { size: A4; margin: 0; }
+  body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+</style>
+<style>
+  .sheet { width: 210mm; height: 297mm; margin: 0 auto; padding: 15mm 15mm 12mm; overflow: hidden; break-after: page; position: relative; display: flex; flex-direction: column; gap: 5mm; font-size: 10.5pt; line-height: 1.45; background: var(--paper); }
+  .last { break-after: auto; }
+  h2 { font-size: 27pt; }
+  h3 { font-size: 15pt; margin-bottom: 1.5mm; }
+  .lead { font-size: 12.5pt; max-width: 150mm; }
+  .cover { padding: 0; color: #fff; background: var(--indigo); }
+  .cover .art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 74% 50%; }
+  .copy { position: relative; padding: 18mm 18mm 0; }
+  .copy h1 { font-size: 46pt; line-height: .98; max-width: 150mm; }
+  .copy p { font-size: 14pt; margin-top: 5mm; max-width: 105mm; }
+  .shot { width: 100%; border-radius: 2mm; box-shadow: 0 0 0 .25mm #d9d5ea; }
+  .tight .shot { height: 94mm; object-fit: cover; object-position: top; }
+  .row { display: grid; grid-template-columns: 1fr 48mm; gap: 8mm; align-items: center; }
+  .row img { border-radius: 2mm; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+  .mapbox { background: #4d6683; color: #fff; border-radius: 3mm; padding: 6mm; }
+  .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 8mm; }
+  ul { margin: 0; padding-left: 4.5mm; } li + li { margin-top: 1mm; }
+  .link { font: 700 17pt var(--display); color: var(--violet); margin-top: auto; }
+  .fine { font-size: 8pt; color: var(--muted); }
+</style>

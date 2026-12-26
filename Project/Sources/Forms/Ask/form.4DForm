@@ -1,0 +1,213 @@
+{
+	"$4d": {
+		"version": "1",
+		"kind": "form"
+	},
+	"width": 440,
+	"height": 248,
+	"windowTitle": "ChargePoint",
+	"destination": "detailScreen",
+	"windowSizingX": "fixed",
+	"windowSizingY": "fixed",
+	"rightMargin": 0,
+	"bottomMargin": 0,
+	"menuBar": "Menu Bar #1",
+	"pages": [
+		{
+			"objects": {}
+		},
+		{
+			"objects": {
+				"tx_h": {
+					"type": "input",
+					"left": 16,
+					"top": 14,
+					"width": 408,
+					"height": 24,
+					"dataSource": "Form.title",
+					"fontSize": 16,
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"fill": "transparent",
+					"scrollbarVertical": "hidden",
+					"fontWeight": "bold",
+					"multiline": "no"
+				},
+				"mu_h": {
+					"type": "input",
+					"left": 16,
+					"top": 42,
+					"width": 408,
+					"height": 36,
+					"dataSource": "Form.hint",
+					"fontSize": 12,
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"fill": "transparent",
+					"scrollbarVertical": "hidden",
+					"wordwrap": "normal",
+					"multiline": "yes"
+				},
+				"tx_l0": {
+					"type": "input",
+					"left": 16,
+					"top": 90,
+					"width": 120,
+					"height": 18,
+					"dataSource": "Form.label0",
+					"fontSize": 13,
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"fill": "transparent",
+					"scrollbarVertical": "hidden",
+					"multiline": "no"
+				},
+				"dd_0": {
+					"type": "dropdown",
+					"left": 140,
+					"top": 87,
+					"width": 280,
+					"height": 24,
+					"dataSource": "Form.drop0",
+					"dataSourceTypeHint": "object",
+					"events": [
+						"onClick",
+						"onDataChange"
+					]
+				},
+				"in_0": {
+					"type": "input",
+					"left": 142,
+					"top": 89,
+					"width": 276,
+					"height": 20,
+					"dataSource": "Form.text0",
+					"dataSourceTypeHint": "text",
+					"events": [
+						"onDataChange"
+					],
+					"multiline": "no"
+				},
+				"tx_l1": {
+					"type": "input",
+					"left": 16,
+					"top": 126,
+					"width": 120,
+					"height": 18,
+					"dataSource": "Form.label1",
+					"fontSize": 13,
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"fill": "transparent",
+					"scrollbarVertical": "hidden",
+					"multiline": "no"
+				},
+				"dd_1": {
+					"type": "dropdown",
+					"left": 140,
+					"top": 123,
+					"width": 280,
+					"height": 24,
+					"dataSource": "Form.drop1",
+					"dataSourceTypeHint": "object",
+					"events": [
+						"onClick",
+						"onDataChange"
+					]
+				},
+				"in_1": {
+					"type": "input",
+					"left": 142,
+					"top": 125,
+					"width": 276,
+					"height": 20,
+					"dataSource": "Form.text1",
+					"dataSourceTypeHint": "text",
+					"events": [
+						"onDataChange"
+					],
+					"multiline": "no"
+				},
+				"tx_l2": {
+					"type": "input",
+					"left": 16,
+					"top": 162,
+					"width": 120,
+					"height": 18,
+					"dataSource": "Form.label2",
+					"fontSize": 13,
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"fill": "transparent",
+					"scrollbarVertical": "hidden",
+					"multiline": "no"
+				},
+				"dd_2": {
+					"type": "dropdown",
+					"left": 140,
+					"top": 159,
+					"width": 280,
+					"height": 24,
+					"dataSource": "Form.drop2",
+					"dataSourceTypeHint": "object",
+					"events": [
+						"onClick",
+						"onDataChange"
+					]
+				},
+				"in_2": {
+					"type": "input",
+					"left": 142,
+					"top": 161,
+					"width": 276,
+					"height": 20,
+					"dataSource": "Form.text2",
+					"dataSourceTypeHint": "text",
+					"events": [
+						"onDataChange"
+					],
+					"multiline": "no"
+				},
+				"btn_ok": {
+					"type": "button",
+					"left": 322,
+					"top": 204,
+					"width": 102,
+					"height": 28,
+					"text": "OK",
+					"events": [
+						"onClick"
+					],
+					"action": "accept",
+					"defaultButton": true
+				},
+				"btn_no": {
+					"type": "button",
+					"left": 214,
+					"top": 204,
+					"width": 102,
+					"height": 28,
+					"text": "Cancel",
+					"events": [
+						"onClick"
+					],
+					"action": "cancel"
+				}
+			}
+		}
+	],
+	"method": "method.4dm",
+	"events": [
+		"onLoad"
+	]
+}

@@ -1,0 +1,145 @@
+{
+	"$4d": {
+		"version": "1",
+		"kind": "form"
+	},
+	"width": 555,
+	"height": 142,
+	"windowTitle": "ChargePoint",
+	"destination": "detailScreen",
+	"windowSizingX": "fixed",
+	"windowSizingY": "fixed",
+	"rightMargin": 0,
+	"bottomMargin": 0,
+	"menuBar": "Menu Bar #1",
+	"pages": [
+		{
+			"objects": {}
+		},
+		{
+			"objects": {
+				"band": {
+					"type": "rectangle",
+					"left": 0,
+					"top": 0,
+					"width": 555,
+					"height": 44,
+					"borderRadius": 6,
+					"fill": "#231B45",
+					"stroke": "#231B45"
+				},
+				"title": {
+					"type": "input",
+					"left": 12,
+					"top": 10,
+					"width": 330,
+					"height": 26,
+					"dataSource": "Form.title",
+					"fontSize": 19,
+					"enterable": false,
+					"borderStyle": "none",
+					"fill": "transparent",
+					"stroke": "#FFFFFF",
+					"scrollbarVertical": "hidden",
+					"scrollbarHorizontal": "hidden",
+					"fontWeight": "bold",
+					"multiline": "no"
+				},
+				"number": {
+					"type": "input",
+					"left": 343,
+					"top": 13,
+					"width": 200,
+					"height": 22,
+					"dataSource": "Form.number",
+					"fontSize": 14,
+					"enterable": false,
+					"borderStyle": "none",
+					"fill": "transparent",
+					"stroke": "#FFFFFF",
+					"scrollbarVertical": "hidden",
+					"scrollbarHorizontal": "hidden",
+					"fontWeight": "bold",
+					"textAlign": "right",
+					"multiline": "no"
+				},
+				"sub": {
+					"type": "input",
+					"left": 0,
+					"top": 51,
+					"width": 400,
+					"height": 14,
+					"dataSource": "Form.subtitle",
+					"fontSize": 10,
+					"enterable": false,
+					"borderStyle": "none",
+					"fill": "transparent",
+					"stroke": "#5A46C8",
+					"scrollbarVertical": "hidden",
+					"scrollbarHorizontal": "hidden",
+					"fontWeight": "bold",
+					"multiline": "no"
+				},
+				"pageno": {
+					"type": "input",
+					"left": 425,
+					"top": 51,
+					"width": 130,
+					"height": 14,
+					"dataSource": "Form.pageLabel",
+					"fontSize": 8,
+					"enterable": false,
+					"borderStyle": "none",
+					"fill": "transparent",
+					"stroke": "#625E78",
+					"scrollbarVertical": "hidden",
+					"scrollbarHorizontal": "hidden",
+					"textAlign": "right",
+					"multiline": "no"
+				},
+				"left": {
+					"type": "input",
+					"left": 0,
+					"top": 70,
+					"width": 290,
+					"height": 70,
+					"dataSource": "Form.left",
+					"fontSize": 9,
+					"enterable": false,
+					"borderStyle": "none",
+					"fill": "transparent",
+					"stroke": "#211E33",
+					"scrollbarVertical": "hidden",
+					"scrollbarHorizontal": "hidden",
+					"wordwrap": "normal",
+					"multiline": "yes"
+				},
+				"right": {
+					"type": "input",
+					"left": 315,
+					"top": 70,
+					"width": 240,
+					"height": 70,
+					"dataSource": "Form.right",
+					"fontSize": 9,
+					"enterable": false,
+					"borderStyle": "none",
+					"fill": "transparent",
+					"stroke": "#211E33",
+					"scrollbarVertical": "hidden",
+					"scrollbarHorizontal": "hidden",
+					"wordwrap": "normal",
+					"textAlign": "right",
+					"multiline": "yes"
+				}
+			}
+		}
+	],
+	"markerHeader": 0,
+	"markerBody": 142,
+	"markerBreak": 142,
+	"markerFooter": 142,
+	"events": [
+		"onPrintingDetail"
+	]
+}

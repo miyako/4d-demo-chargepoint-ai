@@ -1,0 +1,26 @@
+{
+	"invoice": {
+		"success": true,
+		"pages": 9
+	},
+	"workOrder": {
+		"success": true,
+		"pages": 1
+	},
+	"energyReport": {
+		"success": true,
+		"pages": 2
+	},
+	"performance": {
+		"success": true,
+		"pages": 2
+	},
+	"tariffSheet": {
+		"success": true,
+		"pages": 1
+	},
+	"renderedHeatMap": {
+		"width": 568,
+		"height": 272
+	}
+}

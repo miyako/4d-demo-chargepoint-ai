@@ -1,0 +1,36 @@
+---
+import "@fontsource-variable/familjen-grotesk";
+import "@fontsource-variable/instrument-sans";
+const { title, description } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+---
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL(base + "social.jpg", Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href={base + "favicon.svg"} />
+  </head>
+  <body><slot /></body>
+</html>
+<style is:global>
+  :root {
+    --indigo: #231b45; --violet: #5a46c8; --sea: #5f7a99; --sand: #d3c2ac; --sand-light: #ece1d0; --paper: #fbf9ff; --mist: #efedf7; --amber: #e39a2d; --muted: #5d5878;
+    --display: "Familjen Grotesk Variable", system-ui, sans-serif; --body: "Instrument Sans Variable", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--paper); color: var(--indigo); font: 1.0625rem/1.6 var(--body); }
+  h1, h2, h3 { font-family: var(--display); font-weight: 700; line-height: 1.08; letter-spacing: -.02em; text-wrap: balance; margin: 0; }
+  p { margin: 0; text-wrap: pretty; }
+  a { color: inherit; text-underline-offset: .2em; }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; }
+  img { max-width: 100%; height: auto; display: block; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>

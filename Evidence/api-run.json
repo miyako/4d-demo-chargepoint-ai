@@ -1,0 +1,19 @@
+{
+	"ranAt": "2026-12-26T15:51:04.303Z",
+	"market": {
+		"count": 96,
+		"success": true
+	},
+	"carbon": {
+		"count": 96,
+		"success": true
+	},
+	"weather": {
+		"count": 72,
+		"success": true
+	},
+	"chargers": {
+		"count": 466,
+		"success": true
+	}
+}

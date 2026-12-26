@@ -1,0 +1,141 @@
+{
+	"$4d": {
+		"version": "1",
+		"kind": "form"
+	},
+	"width": 555,
+	"height": 17,
+	"windowTitle": "ChargePoint",
+	"destination": "detailScreen",
+	"windowSizingX": "fixed",
+	"windowSizingY": "fixed",
+	"rightMargin": 0,
+	"bottomMargin": 0,
+	"menuBar": "Menu Bar #1",
+	"pages": [
+		{
+			"objects": {}
+		},
+		{
+			"objects": {
+				"shade": {
+					"type": "rectangle",
+					"left": 0,
+					"top": 0,
+					"width": 555,
+					"height": 16,
+					"borderRadius": 0,
+					"fill": "#E9E6F4",
+					"stroke": "#E9E6F4"
+				},
+				"flag": {
+					"type": "rectangle",
+					"left": 0,
+					"top": 0,
+					"width": 555,
+					"height": 16,
+					"borderRadius": 0,
+					"fill": "#FBEBD0",
+					"stroke": "#FBEBD0"
+				},
+				"rule": {
+					"type": "line",
+					"left": 0,
+					"top": 0,
+					"width": 555,
+					"height": 0,
+					"stroke": "#211E33",
+					"strokeWidth": 1
+				},
+				"c1": {
+					"type": "input",
+					"left": 4,
+					"top": 2,
+					"width": 107,
+					"height": 13,
+					"dataSource": "Form.c1",
+					"fontSize": 9,
+					"enterable": false,
+					"borderStyle": "none",
+					"fill": "transparent",
+					"stroke": "#211E33",
+					"scrollbarVertical": "hidden",
+					"scrollbarHorizontal": "hidden",
+					"multiline": "no"
+				},
+				"c2": {
+					"type": "input",
+					"left": 115,
+					"top": 2,
+					"width": 107,
+					"height": 13,
+					"dataSource": "Form.c2",
+					"fontSize": 9,
+					"enterable": false,
+					"borderStyle": "none",
+					"fill": "transparent",
+					"stroke": "#211E33",
+					"scrollbarVertical": "hidden",
+					"scrollbarHorizontal": "hidden",
+					"multiline": "no"
+				},
+				"c3": {
+					"type": "input",
+					"left": 226,
+					"top": 2,
+					"width": 107,
+					"height": 13,
+					"dataSource": "Form.c3",
+					"fontSize": 9,
+					"enterable": false,
+					"borderStyle": "none",
+					"fill": "transparent",
+					"stroke": "#211E33",
+					"scrollbarVertical": "hidden",
+					"scrollbarHorizontal": "hidden",
+					"multiline": "no"
+				},
+				"c4": {
+					"type": "input",
+					"left": 337,
+					"top": 2,
+					"width": 107,
+					"height": 13,
+					"dataSource": "Form.c4",
+					"fontSize": 9,
+					"enterable": false,
+					"borderStyle": "none",
+					"fill": "transparent",
+					"stroke": "#211E33",
+					"scrollbarVertical": "hidden",
+					"scrollbarHorizontal": "hidden",
+					"multiline": "no"
+				},
+				"c5": {
+					"type": "input",
+					"left": 448,
+					"top": 2,
+					"width": 107,
+					"height": 13,
+					"dataSource": "Form.c5",
+					"fontSize": 9,
+					"enterable": false,
+					"borderStyle": "none",
+					"fill": "transparent",
+					"stroke": "#211E33",
+					"scrollbarVertical": "hidden",
+					"scrollbarHorizontal": "hidden",
+					"multiline": "no"
+				}
+			}
+		}
+	],
+	"markerHeader": 0,
+	"markerBody": 17,
+	"markerBreak": 17,
+	"markerFooter": 17,
+	"events": [
+		"onPrintingDetail"
+	],
+	"method": "method.4dm"
+}

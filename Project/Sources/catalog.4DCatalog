@@ -1,0 +1,1135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE base SYSTEM "http://www.4d.com/dtd/2007/base.dtd" >
+<base name="ChargePoint" uuid="B0000000000000000000000000000000" collation_locale="en-gb">
+	<schema name="DEFAULT_SCHEMA"/>
+	<table name="TariffPlan" uuid="A0010000000000000000000000000000" id="1">
+		<field name="ID" uuid="F0010001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="code" uuid="F0010002000000000000000000000000" type="10" limiting_length="12" unique="true" never_null="true" id="2"/>
+		<field name="name" uuid="F0010003000000000000000000000000" type="10" limiting_length="60" never_null="true" id="3"/>
+		<field name="description" uuid="F0010004000000000000000000000000" type="10" limiting_length="160" never_null="true" id="4"/>
+		<primary_key field_name="ID" field_uuid="F0010001000000000000000000000000"/>
+	</table>
+	<table name="Station" uuid="A0020000000000000000000000000000" id="2">
+		<field name="ID" uuid="F0020001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="code" uuid="F0020002000000000000000000000000" type="10" limiting_length="12" unique="true" never_null="true" id="2"/>
+		<field name="name" uuid="F0020003000000000000000000000000" type="10" limiting_length="60" never_null="true" id="3"/>
+		<field name="town" uuid="F0020004000000000000000000000000" type="10" limiting_length="40" never_null="true" id="4"/>
+		<field name="lat" uuid="F0020005000000000000000000000000" type="6" never_null="true" id="5"/>
+		<field name="lon" uuid="F0020006000000000000000000000000" type="6" never_null="true" id="6"/>
+		<field name="siteType" uuid="F0020007000000000000000000000000" type="10" limiting_length="16" never_null="true" id="7"/>
+		<field name="hostName" uuid="F0020008000000000000000000000000" type="10" limiting_length="60" never_null="true" id="8"/>
+		<field name="gridKW" uuid="F0020009000000000000000000000000" type="4" never_null="true" id="9"/>
+		<field name="openedMin" uuid="F0020010000000000000000000000000" type="4" never_null="true" id="10"/>
+		<field name="planID" uuid="F0020011000000000000000000000000" type="4" never_null="true" id="11"/>
+		<primary_key field_name="ID" field_uuid="F0020001000000000000000000000000"/>
+	</table>
+	<table name="Charger" uuid="A0030000000000000000000000000000" id="3">
+		<field name="ID" uuid="F0030001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="stationID" uuid="F0030002000000000000000000000000" type="4" never_null="true" id="2"/>
+		<field name="code" uuid="F0030003000000000000000000000000" type="10" limiting_length="16" unique="true" never_null="true" id="3"/>
+		<field name="maker" uuid="F0030004000000000000000000000000" type="10" limiting_length="40" never_null="true" id="4"/>
+		<field name="maxKW" uuid="F0030005000000000000000000000000" type="4" never_null="true" id="5"/>
+		<field name="serial" uuid="F0030006000000000000000000000000" type="10" limiting_length="24" never_null="true" id="6"/>
+		<field name="installedMin" uuid="F0030007000000000000000000000000" type="4" never_null="true" id="7"/>
+		<field name="warrantyUntilMin" uuid="F0030008000000000000000000000000" type="4" never_null="true" id="8"/>
+		<primary_key field_name="ID" field_uuid="F0030001000000000000000000000000"/>
+	</table>
+	<table name="Connector" uuid="A0040000000000000000000000000000" id="4">
+		<field name="ID" uuid="F0040001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="chargerID" uuid="F0040002000000000000000000000000" type="4" never_null="true" id="2"/>
+		<field name="code" uuid="F0040003000000000000000000000000" type="10" limiting_length="20" unique="true" never_null="true" id="3"/>
+		<field name="plug" uuid="F0040004000000000000000000000000" type="10" limiting_length="12" never_null="true" id="4"/>
+		<field name="powerKW" uuid="F0040005000000000000000000000000" type="4" never_null="true" id="5"/>
+		<field name="status" uuid="F0040006000000000000000000000000" type="10" limiting_length="12" never_null="true" id="6"/>
+		<field name="statusSinceMin" uuid="F0040007000000000000000000000000" type="4" never_null="true" id="7"/>
+		<field name="meterKWh" uuid="F0040008000000000000000000000000" type="6" never_null="true" id="8"/>
+		<field name="revision" uuid="F0040009000000000000000000000000" type="4" never_null="true" id="9"/>
+		<primary_key field_name="ID" field_uuid="F0040001000000000000000000000000"/>
+	</table>
+	<table name="ConnectorEvent" uuid="A0050000000000000000000000000000" id="5">
+		<field name="ID" uuid="F0050001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="connectorID" uuid="F0050002000000000000000000000000" type="4" never_null="true" id="2"/>
+		<field name="atMin" uuid="F0050003000000000000000000000000" type="4" never_null="true" id="3"/>
+		<field name="status" uuid="F0050004000000000000000000000000" type="10" limiting_length="12" never_null="true" id="4"/>
+		<field name="reason" uuid="F0050005000000000000000000000000" type="10" limiting_length="160" never_null="true" id="5"/>
+		<field name="actor" uuid="F0050006000000000000000000000000" type="10" limiting_length="40" never_null="true" id="6"/>
+		<primary_key field_name="ID" field_uuid="F0050001000000000000000000000000"/>
+	</table>
+	<table name="TariffVersion" uuid="A0060000000000000000000000000000" id="6">
+		<field name="ID" uuid="F0060001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="planID" uuid="F0060002000000000000000000000000" type="4" never_null="true" id="2"/>
+		<field name="version" uuid="F0060003000000000000000000000000" type="4" never_null="true" id="3"/>
+		<field name="status" uuid="F0060004000000000000000000000000" type="10" limiting_length="12" never_null="true" id="4"/>
+		<field name="validFromMin" uuid="F0060005000000000000000000000000" type="4" never_null="true" id="5"/>
+		<field name="publishedMin" uuid="F0060006000000000000000000000000" type="4" never_null="true" id="6"/>
+		<field name="sessionFee" uuid="F0060007000000000000000000000000" type="6" never_null="true" id="7"/>
+		<field name="idleFeePerMin" uuid="F0060008000000000000000000000000" type="6" never_null="true" id="8"/>
+		<field name="idleGraceMin" uuid="F0060009000000000000000000000000" type="4" never_null="true" id="9"/>
+		<field name="note" uuid="F0060010000000000000000000000000" type="10" limiting_length="160" never_null="true" id="10"/>
+		<primary_key field_name="ID" field_uuid="F0060001000000000000000000000000"/>
+	</table>
+	<table name="TariffBand" uuid="A0070000000000000000000000000000" id="7">
+		<field name="ID" uuid="F0070001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="versionID" uuid="F0070002000000000000000000000000" type="4" never_null="true" id="2"/>
+		<field name="dayKind" uuid="F0070003000000000000000000000000" type="10" limiting_length="8" never_null="true" id="3"/>
+		<field name="fromHour" uuid="F0070004000000000000000000000000" type="4" never_null="true" id="4"/>
+		<field name="toHour" uuid="F0070005000000000000000000000000" type="4" never_null="true" id="5"/>
+		<field name="label" uuid="F0070006000000000000000000000000" type="10" limiting_length="24" never_null="true" id="6"/>
+		<field name="pricePerKWh" uuid="F0070007000000000000000000000000" type="6" never_null="true" id="7"/>
+		<primary_key field_name="ID" field_uuid="F0070001000000000000000000000000"/>
+	</table>
+	<table name="Customer" uuid="A0080000000000000000000000000000" id="8">
+		<field name="ID" uuid="F0080001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="code" uuid="F0080002000000000000000000000000" type="10" limiting_length="12" unique="true" never_null="true" id="2"/>
+		<field name="name" uuid="F0080003000000000000000000000000" type="10" limiting_length="80" never_null="true" id="3"/>
+		<field name="kind" uuid="F0080004000000000000000000000000" type="10" limiting_length="16" never_null="true" id="4"/>
+		<field name="email" uuid="F0080005000000000000000000000000" type="10" limiting_length="80" never_null="true" id="5"/>
+		<field name="address" uuid="F0080006000000000000000000000000" type="10" limiting_length="160" never_null="true" id="6"/>
+		<primary_key field_name="ID" field_uuid="F0080001000000000000000000000000"/>
+	</table>
+	<table name="Contract" uuid="A0090000000000000000000000000000" id="9">
+		<field name="ID" uuid="F0090001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="number" uuid="F0090002000000000000000000000000" type="10" limiting_length="20" unique="true" never_null="true" id="2"/>
+		<field name="customerID" uuid="F0090003000000000000000000000000" type="4" never_null="true" id="3"/>
+		<field name="startMin" uuid="F0090004000000000000000000000000" type="4" never_null="true" id="4"/>
+		<field name="endMin" uuid="F0090005000000000000000000000000" type="4" never_null="true" id="5"/>
+		<field name="discountPct" uuid="F0090006000000000000000000000000" type="6" never_null="true" id="6"/>
+		<field name="monthlyFee" uuid="F0090007000000000000000000000000" type="6" never_null="true" id="7"/>
+		<field name="creditLimit" uuid="F0090008000000000000000000000000" type="6" never_null="true" id="8"/>
+		<field name="paymentDays" uuid="F0090009000000000000000000000000" type="4" never_null="true" id="9"/>
+		<field name="status" uuid="F0090010000000000000000000000000" type="10" limiting_length="12" never_null="true" id="10"/>
+		<primary_key field_name="ID" field_uuid="F0090001000000000000000000000000"/>
+	</table>
+	<table name="ChargingSession" uuid="A0100000000000000000000000000000" id="10">
+		<field name="ID" uuid="F0100001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="number" uuid="F0100002000000000000000000000000" type="10" limiting_length="20" unique="true" never_null="true" id="2"/>
+		<field name="connectorID" uuid="F0100003000000000000000000000000" type="4" never_null="true" id="3"/>
+		<field name="customerID" uuid="F0100004000000000000000000000000" type="4" never_null="true" id="4"/>
+		<field name="contractID" uuid="F0100005000000000000000000000000" type="4" never_null="true" id="5"/>
+		<field name="tariffVersionID" uuid="F0100006000000000000000000000000" type="4" never_null="true" id="6"/>
+		<field name="startMin" uuid="F0100007000000000000000000000000" type="4" never_null="true" id="7"/>
+		<field name="chargeEndMin" uuid="F0100008000000000000000000000000" type="4" never_null="true" id="8"/>
+		<field name="endMin" uuid="F0100009000000000000000000000000" type="4" never_null="true" id="9"/>
+		<field name="meterStart" uuid="F0100010000000000000000000000000" type="6" never_null="true" id="10"/>
+		<field name="meterEnd" uuid="F0100011000000000000000000000000" type="6" never_null="true" id="11"/>
+		<field name="energyKWh" uuid="F0100012000000000000000000000000" type="6" never_null="true" id="12"/>
+		<field name="channel" uuid="F0100013000000000000000000000000" type="10" limiting_length="12" never_null="true" id="13"/>
+		<field name="status" uuid="F0100014000000000000000000000000" type="10" limiting_length="12" never_null="true" id="14"/>
+		<field name="energyAmount" uuid="F0100015000000000000000000000000" type="6" never_null="true" id="15"/>
+		<field name="discountAmount" uuid="F0100016000000000000000000000000" type="6" never_null="true" id="16"/>
+		<field name="idleAmount" uuid="F0100017000000000000000000000000" type="6" never_null="true" id="17"/>
+		<field name="sessionFee" uuid="F0100018000000000000000000000000" type="6" never_null="true" id="18"/>
+		<field name="netAmount" uuid="F0100019000000000000000000000000" type="6" never_null="true" id="19"/>
+		<field name="reviewNote" uuid="F0100020000000000000000000000000" type="10" limiting_length="160" never_null="true" id="20"/>
+		<primary_key field_name="ID" field_uuid="F0100001000000000000000000000000"/>
+	</table>
+	<table name="SessionBand" uuid="A0110000000000000000000000000000" id="11">
+		<field name="ID" uuid="F0110001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="sessionID" uuid="F0110002000000000000000000000000" type="4" never_null="true" id="2"/>
+		<field name="label" uuid="F0110003000000000000000000000000" type="10" limiting_length="24" never_null="true" id="3"/>
+		<field name="kWh" uuid="F0110004000000000000000000000000" type="6" never_null="true" id="4"/>
+		<field name="price" uuid="F0110005000000000000000000000000" type="6" never_null="true" id="5"/>
+		<field name="amount" uuid="F0110006000000000000000000000000" type="6" never_null="true" id="6"/>
+		<primary_key field_name="ID" field_uuid="F0110001000000000000000000000000"/>
+	</table>
+	<table name="Fault" uuid="A0120000000000000000000000000000" id="12">
+		<field name="ID" uuid="F0120001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="number" uuid="F0120002000000000000000000000000" type="10" limiting_length="20" unique="true" never_null="true" id="2"/>
+		<field name="connectorID" uuid="F0120003000000000000000000000000" type="4" never_null="true" id="3"/>
+		<field name="code" uuid="F0120004000000000000000000000000" type="10" limiting_length="16" never_null="true" id="4"/>
+		<field name="severity" uuid="F0120005000000000000000000000000" type="10" limiting_length="10" never_null="true" id="5"/>
+		<field name="description" uuid="F0120006000000000000000000000000" type="10" limiting_length="160" never_null="true" id="6"/>
+		<field name="source" uuid="F0120007000000000000000000000000" type="10" limiting_length="16" never_null="true" id="7"/>
+		<field name="status" uuid="F0120008000000000000000000000000" type="10" limiting_length="12" never_null="true" id="8"/>
+		<field name="reportedMin" uuid="F0120009000000000000000000000000" type="4" never_null="true" id="9"/>
+		<field name="resolvedMin" uuid="F0120010000000000000000000000000" type="4" never_null="true" id="10"/>
+		<primary_key field_name="ID" field_uuid="F0120001000000000000000000000000"/>
+	</table>
+	<table name="Skill" uuid="A0130000000000000000000000000000" id="13">
+		<field name="ID" uuid="F0130001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="code" uuid="F0130002000000000000000000000000" type="10" limiting_length="12" unique="true" never_null="true" id="2"/>
+		<field name="name" uuid="F0130003000000000000000000000000" type="10" limiting_length="60" never_null="true" id="3"/>
+		<primary_key field_name="ID" field_uuid="F0130001000000000000000000000000"/>
+	</table>
+	<table name="Technician" uuid="A0140000000000000000000000000000" id="14">
+		<field name="ID" uuid="F0140001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="code" uuid="F0140002000000000000000000000000" type="10" limiting_length="12" unique="true" never_null="true" id="2"/>
+		<field name="name" uuid="F0140003000000000000000000000000" type="10" limiting_length="60" never_null="true" id="3"/>
+		<field name="homeTown" uuid="F0140004000000000000000000000000" type="10" limiting_length="40" never_null="true" id="4"/>
+		<field name="lat" uuid="F0140005000000000000000000000000" type="6" never_null="true" id="5"/>
+		<field name="lon" uuid="F0140006000000000000000000000000" type="6" never_null="true" id="6"/>
+		<field name="shiftFromHour" uuid="F0140007000000000000000000000000" type="4" never_null="true" id="7"/>
+		<field name="shiftToHour" uuid="F0140008000000000000000000000000" type="4" never_null="true" id="8"/>
+		<field name="active" uuid="F0140009000000000000000000000000" type="1" never_null="true" id="9"/>
+		<field name="revision" uuid="F0140010000000000000000000000000" type="4" never_null="true" id="10"/>
+		<primary_key field_name="ID" field_uuid="F0140001000000000000000000000000"/>
+	</table>
+	<table name="TechnicianSkill" uuid="A0150000000000000000000000000000" id="15">
+		<field name="ID" uuid="F0150001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="technicianID" uuid="F0150002000000000000000000000000" type="4" never_null="true" id="2"/>
+		<field name="skillID" uuid="F0150003000000000000000000000000" type="4" never_null="true" id="3"/>
+		<primary_key field_name="ID" field_uuid="F0150001000000000000000000000000"/>
+	</table>
+	<table name="WorkOrder" uuid="A0160000000000000000000000000000" id="16">
+		<field name="ID" uuid="F0160001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="number" uuid="F0160002000000000000000000000000" type="10" limiting_length="20" unique="true" never_null="true" id="2"/>
+		<field name="stationID" uuid="F0160003000000000000000000000000" type="4" never_null="true" id="3"/>
+		<field name="faultID" uuid="F0160004000000000000000000000000" type="4" never_null="true" id="4"/>
+		<field name="technicianID" uuid="F0160005000000000000000000000000" type="4" never_null="true" id="5"/>
+		<field name="skillID" uuid="F0160006000000000000000000000000" type="4" never_null="true" id="6"/>
+		<field name="kind" uuid="F0160007000000000000000000000000" type="10" limiting_length="12" never_null="true" id="7"/>
+		<field name="title" uuid="F0160008000000000000000000000000" type="10" limiting_length="120" never_null="true" id="8"/>
+		<field name="priority" uuid="F0160009000000000000000000000000" type="4" never_null="true" id="9"/>
+		<field name="status" uuid="F0160010000000000000000000000000" type="10" limiting_length="12" never_null="true" id="10"/>
+		<field name="raisedMin" uuid="F0160011000000000000000000000000" type="4" never_null="true" id="11"/>
+		<field name="dueMin" uuid="F0160012000000000000000000000000" type="4" never_null="true" id="12"/>
+		<field name="estimateMin" uuid="F0160013000000000000000000000000" type="4" never_null="true" id="13"/>
+		<field name="plannedStartMin" uuid="F0160014000000000000000000000000" type="4" never_null="true" id="14"/>
+		<field name="plannedEndMin" uuid="F0160015000000000000000000000000" type="4" never_null="true" id="15"/>
+		<field name="startedMin" uuid="F0160016000000000000000000000000" type="4" never_null="true" id="16"/>
+		<field name="completedMin" uuid="F0160017000000000000000000000000" type="4" never_null="true" id="17"/>
+		<field name="resolution" uuid="F0160018000000000000000000000000" type="10" limiting_length="200" never_null="true" id="18"/>
+		<primary_key field_name="ID" field_uuid="F0160001000000000000000000000000"/>
+	</table>
+	<table name="Supplier" uuid="A0170000000000000000000000000000" id="17">
+		<field name="ID" uuid="F0170001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="code" uuid="F0170002000000000000000000000000" type="10" limiting_length="12" unique="true" never_null="true" id="2"/>
+		<field name="name" uuid="F0170003000000000000000000000000" type="10" limiting_length="60" never_null="true" id="3"/>
+		<primary_key field_name="ID" field_uuid="F0170001000000000000000000000000"/>
+	</table>
+	<table name="EnergyPurchase" uuid="A0180000000000000000000000000000" id="18">
+		<field name="ID" uuid="F0180001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="reference" uuid="F0180002000000000000000000000000" type="10" limiting_length="24" unique="true" never_null="true" id="2"/>
+		<field name="stationID" uuid="F0180003000000000000000000000000" type="4" never_null="true" id="3"/>
+		<field name="supplierID" uuid="F0180004000000000000000000000000" type="4" never_null="true" id="4"/>
+		<field name="periodFromMin" uuid="F0180005000000000000000000000000" type="4" never_null="true" id="5"/>
+		<field name="periodToMin" uuid="F0180006000000000000000000000000" type="4" never_null="true" id="6"/>
+		<field name="billedKWh" uuid="F0180007000000000000000000000000" type="6" never_null="true" id="7"/>
+		<field name="unitRate" uuid="F0180008000000000000000000000000" type="6" never_null="true" id="8"/>
+		<field name="standingCharge" uuid="F0180009000000000000000000000000" type="6" never_null="true" id="9"/>
+		<field name="amount" uuid="F0180010000000000000000000000000" type="6" never_null="true" id="10"/>
+		<field name="status" uuid="F0180011000000000000000000000000" type="10" limiting_length="12" never_null="true" id="11"/>
+		<field name="remark" uuid="F0180012000000000000000000000000" type="10" limiting_length="160" never_null="true" id="12"/>
+		<field name="decidedMin" uuid="F0180013000000000000000000000000" type="4" never_null="true" id="13"/>
+		<primary_key field_name="ID" field_uuid="F0180001000000000000000000000000"/>
+	</table>
+	<table name="BillingRun" uuid="A0190000000000000000000000000000" id="19">
+		<field name="ID" uuid="F0190001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="number" uuid="F0190002000000000000000000000000" type="10" limiting_length="20" unique="true" never_null="true" id="2"/>
+		<field name="periodFromMin" uuid="F0190003000000000000000000000000" type="4" never_null="true" id="3"/>
+		<field name="periodToMin" uuid="F0190004000000000000000000000000" type="4" never_null="true" id="4"/>
+		<field name="createdMin" uuid="F0190005000000000000000000000000" type="4" never_null="true" id="5"/>
+		<field name="actor" uuid="F0190006000000000000000000000000" type="10" limiting_length="40" never_null="true" id="6"/>
+		<primary_key field_name="ID" field_uuid="F0190001000000000000000000000000"/>
+	</table>
+	<table name="Invoice" uuid="A0200000000000000000000000000000" id="20">
+		<field name="ID" uuid="F0200001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="number" uuid="F0200002000000000000000000000000" type="10" limiting_length="20" unique="true" never_null="true" id="2"/>
+		<field name="runID" uuid="F0200003000000000000000000000000" type="4" never_null="true" id="3"/>
+		<field name="customerID" uuid="F0200004000000000000000000000000" type="4" never_null="true" id="4"/>
+		<field name="contractID" uuid="F0200005000000000000000000000000" type="4" never_null="true" id="5"/>
+		<field name="kind" uuid="F0200006000000000000000000000000" type="10" limiting_length="8" never_null="true" id="6"/>
+		<field name="status" uuid="F0200007000000000000000000000000" type="10" limiting_length="12" never_null="true" id="7"/>
+		<field name="issuedMin" uuid="F0200008000000000000000000000000" type="4" never_null="true" id="8"/>
+		<field name="dueMin" uuid="F0200009000000000000000000000000" type="4" never_null="true" id="9"/>
+		<field name="billedTo" uuid="F0200010000000000000000000000000" type="10" limiting_length="200" never_null="true" id="10"/>
+		<field name="periodFromMin" uuid="F0200011000000000000000000000000" type="4" never_null="true" id="11"/>
+		<field name="periodToMin" uuid="F0200012000000000000000000000000" type="4" never_null="true" id="12"/>
+		<field name="netAmount" uuid="F0200013000000000000000000000000" type="6" never_null="true" id="13"/>
+		<field name="taxRate" uuid="F0200014000000000000000000000000" type="6" never_null="true" id="14"/>
+		<field name="taxAmount" uuid="F0200015000000000000000000000000" type="6" never_null="true" id="15"/>
+		<field name="totalAmount" uuid="F0200016000000000000000000000000" type="6" never_null="true" id="16"/>
+		<field name="creditsNumber" uuid="F0200017000000000000000000000000" type="10" limiting_length="20" never_null="true" id="17"/>
+		<field name="reason" uuid="F0200018000000000000000000000000" type="10" limiting_length="160" never_null="true" id="18"/>
+		<primary_key field_name="ID" field_uuid="F0200001000000000000000000000000"/>
+	</table>
+	<table name="InvoiceLine" uuid="A0210000000000000000000000000000" id="21">
+		<field name="ID" uuid="F0210001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="invoiceID" uuid="F0210002000000000000000000000000" type="4" never_null="true" id="2"/>
+		<field name="position" uuid="F0210003000000000000000000000000" type="4" never_null="true" id="3"/>
+		<field name="label" uuid="F0210004000000000000000000000000" type="10" limiting_length="120" never_null="true" id="4"/>
+		<field name="quantity" uuid="F0210005000000000000000000000000" type="6" never_null="true" id="5"/>
+		<field name="unit" uuid="F0210006000000000000000000000000" type="10" limiting_length="12" never_null="true" id="6"/>
+		<field name="unitPrice" uuid="F0210007000000000000000000000000" type="6" never_null="true" id="7"/>
+		<field name="amount" uuid="F0210008000000000000000000000000" type="6" never_null="true" id="8"/>
+		<primary_key field_name="ID" field_uuid="F0210001000000000000000000000000"/>
+	</table>
+	<table name="InvoiceSession" uuid="A0220000000000000000000000000000" id="22">
+		<field name="ID" uuid="F0220001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="invoiceID" uuid="F0220002000000000000000000000000" type="4" never_null="true" id="2"/>
+		<field name="sessionID" uuid="F0220003000000000000000000000000" type="4" never_null="true" id="3"/>
+		<field name="amount" uuid="F0220004000000000000000000000000" type="6" never_null="true" id="4"/>
+		<primary_key field_name="ID" field_uuid="F0220001000000000000000000000000"/>
+	</table>
+	<table name="Payment" uuid="A0230000000000000000000000000000" id="23">
+		<field name="ID" uuid="F0230001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="invoiceID" uuid="F0230002000000000000000000000000" type="4" never_null="true" id="2"/>
+		<field name="paidMin" uuid="F0230003000000000000000000000000" type="4" never_null="true" id="3"/>
+		<field name="amount" uuid="F0230004000000000000000000000000" type="6" never_null="true" id="4"/>
+		<field name="method" uuid="F0230005000000000000000000000000" type="10" limiting_length="20" never_null="true" id="5"/>
+		<primary_key field_name="ID" field_uuid="F0230001000000000000000000000000"/>
+	</table>
+	<table name="AuditEvent" uuid="A0240000000000000000000000000000" id="24">
+		<field name="ID" uuid="F0240001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="subject" uuid="F0240002000000000000000000000000" type="10" limiting_length="20" never_null="true" id="2"/>
+		<field name="subjectID" uuid="F0240003000000000000000000000000" type="4" never_null="true" id="3"/>
+		<field name="atMin" uuid="F0240004000000000000000000000000" type="4" never_null="true" id="4"/>
+		<field name="kind" uuid="F0240005000000000000000000000000" type="10" limiting_length="24" never_null="true" id="5"/>
+		<field name="actor" uuid="F0240006000000000000000000000000" type="10" limiting_length="40" never_null="true" id="6"/>
+		<field name="detail" uuid="F0240007000000000000000000000000" type="14" never_null="true" id="7"/>
+		<primary_key field_name="ID" field_uuid="F0240001000000000000000000000000"/>
+	</table>
+	<table name="Counter" uuid="A0250000000000000000000000000000" id="25">
+		<field name="ID" uuid="F0250001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="key" uuid="F0250002000000000000000000000000" type="10" limiting_length="32" unique="true" never_null="true" id="2"/>
+		<field name="value" uuid="F0250003000000000000000000000000" type="4" never_null="true" id="3"/>
+		<primary_key field_name="ID" field_uuid="F0250001000000000000000000000000"/>
+	</table>
+	<table name="MarketPrice" uuid="A0260000000000000000000000000000" id="26">
+		<field name="ID" uuid="F0260001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="slotMin" uuid="F0260002000000000000000000000000" type="4" never_null="true" id="2"/>
+		<field name="price" uuid="F0260003000000000000000000000000" type="6" never_null="true" id="3"/>
+		<field name="source" uuid="F0260004000000000000000000000000" type="10" limiting_length="200" never_null="true" id="4"/>
+		<field name="retrievedAt" uuid="F0260005000000000000000000000000" type="10" limiting_length="32" never_null="true" id="5"/>
+		<primary_key field_name="ID" field_uuid="F0260001000000000000000000000000"/>
+	</table>
+	<table name="CarbonSlot" uuid="A0270000000000000000000000000000" id="27">
+		<field name="ID" uuid="F0270001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="slotMin" uuid="F0270002000000000000000000000000" type="4" never_null="true" id="2"/>
+		<field name="intensity" uuid="F0270003000000000000000000000000" type="6" never_null="true" id="3"/>
+		<field name="level" uuid="F0270004000000000000000000000000" type="10" limiting_length="16" never_null="true" id="4"/>
+		<field name="source" uuid="F0270005000000000000000000000000" type="10" limiting_length="200" never_null="true" id="5"/>
+		<field name="retrievedAt" uuid="F0270006000000000000000000000000" type="10" limiting_length="32" never_null="true" id="6"/>
+		<primary_key field_name="ID" field_uuid="F0270001000000000000000000000000"/>
+	</table>
+	<table name="WeatherHour" uuid="A0280000000000000000000000000000" id="28">
+		<field name="ID" uuid="F0280001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="hourMin" uuid="F0280002000000000000000000000000" type="4" never_null="true" id="2"/>
+		<field name="tempC" uuid="F0280003000000000000000000000000" type="6" never_null="true" id="3"/>
+		<field name="gustKmh" uuid="F0280004000000000000000000000000" type="6" never_null="true" id="4"/>
+		<field name="rainPct" uuid="F0280005000000000000000000000000" type="6" never_null="true" id="5"/>
+		<field name="source" uuid="F0280006000000000000000000000000" type="10" limiting_length="200" never_null="true" id="6"/>
+		<field name="retrievedAt" uuid="F0280007000000000000000000000000" type="10" limiting_length="32" never_null="true" id="7"/>
+		<primary_key field_name="ID" field_uuid="F0280001000000000000000000000000"/>
+	</table>
+	<table name="PublicCharger" uuid="A0290000000000000000000000000000" id="29">
+		<field name="ID" uuid="F0290001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="osmRef" uuid="F0290002000000000000000000000000" type="10" limiting_length="24" never_null="true" id="2"/>
+		<field name="name" uuid="F0290003000000000000000000000000" type="10" limiting_length="80" never_null="true" id="3"/>
+		<field name="operator" uuid="F0290004000000000000000000000000" type="10" limiting_length="80" never_null="true" id="4"/>
+		<field name="lat" uuid="F0290005000000000000000000000000" type="6" never_null="true" id="5"/>
+		<field name="lon" uuid="F0290006000000000000000000000000" type="6" never_null="true" id="6"/>
+		<field name="source" uuid="F0290007000000000000000000000000" type="10" limiting_length="200" never_null="true" id="7"/>
+		<field name="retrievedAt" uuid="F0290008000000000000000000000000" type="10" limiting_length="32" never_null="true" id="8"/>
+		<primary_key field_name="ID" field_uuid="F0290001000000000000000000000000"/>
+	</table>
+	<relation uuid="D0010000000000000000000000000000" name_Nto1="plan" name_1toN="stations" state="1" integrity="reject">
+		<related_field kind="source">
+			<field_ref uuid="F0020011000000000000000000000000" name="planID">
+				<table_ref uuid="A0020000000000000000000000000000" name="Station"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0010001000000000000000000000000" name="ID">
+				<table_ref uuid="A0010000000000000000000000000000" name="TariffPlan"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<relation uuid="D0020000000000000000000000000000" name_Nto1="station" name_1toN="chargers" state="1" integrity="reject">
+		<related_field kind="source">
+			<field_ref uuid="F0030002000000000000000000000000" name="stationID">
+				<table_ref uuid="A0030000000000000000000000000000" name="Charger"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0020001000000000000000000000000" name="ID">
+				<table_ref uuid="A0020000000000000000000000000000" name="Station"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<relation uuid="D0030000000000000000000000000000" name_Nto1="charger" name_1toN="connectors" state="1" integrity="reject">
+		<related_field kind="source">
+			<field_ref uuid="F0040002000000000000000000000000" name="chargerID">
+				<table_ref uuid="A0040000000000000000000000000000" name="Connector"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0030001000000000000000000000000" name="ID">
+				<table_ref uuid="A0030000000000000000000000000000" name="Charger"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<relation uuid="D0040000000000000000000000000000" name_Nto1="connector" name_1toN="events" state="1" integrity="reject">
+		<related_field kind="source">
+			<field_ref uuid="F0050002000000000000000000000000" name="connectorID">
+				<table_ref uuid="A0050000000000000000000000000000" name="ConnectorEvent"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0040001000000000000000000000000" name="ID">
+				<table_ref uuid="A0040000000000000000000000000000" name="Connector"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<relation uuid="D0050000000000000000000000000000" name_Nto1="plan" name_1toN="versions" state="1" integrity="reject">
+		<related_field kind="source">
+			<field_ref uuid="F0060002000000000000000000000000" name="planID">
+				<table_ref uuid="A0060000000000000000000000000000" name="TariffVersion"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0010001000000000000000000000000" name="ID">
+				<table_ref uuid="A0010000000000000000000000000000" name="TariffPlan"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<relation uuid="D0060000000000000000000000000000" name_Nto1="tariffVersion" name_1toN="bands" state="1" integrity="reject">
+		<related_field kind="source">
+			<field_ref uuid="F0070002000000000000000000000000" name="versionID">
+				<table_ref uuid="A0070000000000000000000000000000" name="TariffBand"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0060001000000000000000000000000" name="ID">
+				<table_ref uuid="A0060000000000000000000000000000" name="TariffVersion"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<relation uuid="D0070000000000000000000000000000" name_Nto1="customer" name_1toN="contracts" state="1" integrity="reject">
+		<related_field kind="source">
+			<field_ref uuid="F0090003000000000000000000000000" name="customerID">
+				<table_ref uuid="A0090000000000000000000000000000" name="Contract"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0080001000000000000000000000000" name="ID">
+				<table_ref uuid="A0080000000000000000000000000000" name="Customer"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<relation uuid="D0080000000000000000000000000000" name_Nto1="connector" name_1toN="sessions" state="1" integrity="reject">
+		<related_field kind="source">
+			<field_ref uuid="F0100003000000000000000000000000" name="connectorID">
+				<table_ref uuid="A0100000000000000000000000000000" name="ChargingSession"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0040001000000000000000000000000" name="ID">
+				<table_ref uuid="A0040000000000000000000000000000" name="Connector"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<relation uuid="D0090000000000000000000000000000" name_Nto1="customer" name_1toN="sessions" state="1" integrity="reject">
+		<related_field kind="source">
+			<field_ref uuid="F0100004000000000000000000000000" name="customerID">
+				<table_ref uuid="A0100000000000000000000000000000" name="ChargingSession"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0080001000000000000000000000000" name="ID">
+				<table_ref uuid="A0080000000000000000000000000000" name="Customer"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<relation uuid="D0100000000000000000000000000000" name_Nto1="contract" name_1toN="sessions" state="1" integrity="reject">
+		<related_field kind="source">
+			<field_ref uuid="F0100005000000000000000000000000" name="contractID">
+				<table_ref uuid="A0100000000000000000000000000000" name="ChargingSession"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0090001000000000000000000000000" name="ID">
+				<table_ref uuid="A0090000000000000000000000000000" name="Contract"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<relation uuid="D0110000000000000000000000000000" name_Nto1="tariffVersion" name_1toN="sessions" state="1" integrity="reject">
+		<related_field kind="source">
+			<field_ref uuid="F0100006000000000000000000000000" name="tariffVersionID">
+				<table_ref uuid="A0100000000000000000000000000000" name="ChargingSession"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0060001000000000000000000000000" name="ID">
+				<table_ref uuid="A0060000000000000000000000000000" name="TariffVersion"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<relation uuid="D0120000000000000000000000000000" name_Nto1="session" name_1toN="bands" state="1" integrity="reject">
+		<related_field kind="source">
+			<field_ref uuid="F0110002000000000000000000000000" name="sessionID">
+				<table_ref uuid="A0110000000000000000000000000000" name="SessionBand"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0100001000000000000000000000000" name="ID">
+				<table_ref uuid="A0100000000000000000000000000000" name="ChargingSession"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<relation uuid="D0130000000000000000000000000000" name_Nto1="connector" name_1toN="faults" state="1" integrity="reject">
+		<related_field kind="source">
+			<field_ref uuid="F0120003000000000000000000000000" name="connectorID">
+				<table_ref uuid="A0120000000000000000000000000000" name="Fault"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0040001000000000000000000000000" name="ID">
+				<table_ref uuid="A0040000000000000000000000000000" name="Connector"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<relation uuid="D0140000000000000000000000000000" name_Nto1="technician" name_1toN="skills" state="1" integrity="reject">
+		<related_field kind="source">
+			<field_ref uuid="F0150002000000000000000000000000" name="technicianID">
+				<table_ref uuid="A0150000000000000000000000000000" name="TechnicianSkill"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0140001000000000000000000000000" name="ID">
+				<table_ref uuid="A0140000000000000000000000000000" name="Technician"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<relation uuid="D0150000000000000000000000000000" name_Nto1="skill" name_1toN="technicians" state="1" integrity="reject">
+		<related_field kind="source">
+			<field_ref uuid="F0150003000000000000000000000000" name="skillID">
+				<table_ref uuid="A0150000000000000000000000000000" name="TechnicianSkill"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0130001000000000000000000000000" name="ID">
+				<table_ref uuid="A0130000000000000000000000000000" name="Skill"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<relation uuid="D0160000000000000000000000000000" name_Nto1="station" name_1toN="workOrders" state="1" integrity="reject">
+		<related_field kind="source">
+			<field_ref uuid="F0160003000000000000000000000000" name="stationID">
+				<table_ref uuid="A0160000000000000000000000000000" name="WorkOrder"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0020001000000000000000000000000" name="ID">
+				<table_ref uuid="A0020000000000000000000000000000" name="Station"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<relation uuid="D0170000000000000000000000000000" name_Nto1="fault" name_1toN="workOrders" state="1" integrity="reject">
+		<related_field kind="source">
+			<field_ref uuid="F0160004000000000000000000000000" name="faultID">
+				<table_ref uuid="A0160000000000000000000000000000" name="WorkOrder"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0120001000000000000000000000000" name="ID">
+				<table_ref uuid="A0120000000000000000000000000000" name="Fault"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<relation uuid="D0180000000000000000000000000000" name_Nto1="technician" name_1toN="workOrders" state="1" integrity="reject">
+		<related_field kind="source">
+			<field_ref uuid="F0160005000000000000000000000000" name="technicianID">
+				<table_ref uuid="A0160000000000000000000000000000" name="WorkOrder"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0140001000000000000000000000000" name="ID">
+				<table_ref uuid="A0140000000000000000000000000000" name="Technician"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<relation uuid="D0190000000000000000000000000000" name_Nto1="skill" name_1toN="workOrders" state="1" integrity="reject">
+		<related_field kind="source">
+			<field_ref uuid="F0160006000000000000000000000000" name="skillID">
+				<table_ref uuid="A0160000000000000000000000000000" name="WorkOrder"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0130001000000000000000000000000" name="ID">
+				<table_ref uuid="A0130000000000000000000000000000" name="Skill"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<relation uuid="D0200000000000000000000000000000" name_Nto1="station" name_1toN="purchases" state="1" integrity="reject">
+		<related_field kind="source">
+			<field_ref uuid="F0180003000000000000000000000000" name="stationID">
+				<table_ref uuid="A0180000000000000000000000000000" name="EnergyPurchase"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0020001000000000000000000000000" name="ID">
+				<table_ref uuid="A0020000000000000000000000000000" name="Station"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<relation uuid="D0210000000000000000000000000000" name_Nto1="supplier" name_1toN="purchases" state="1" integrity="reject">
+		<related_field kind="source">
+			<field_ref uuid="F0180004000000000000000000000000" name="supplierID">
+				<table_ref uuid="A0180000000000000000000000000000" name="EnergyPurchase"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0170001000000000000000000000000" name="ID">
+				<table_ref uuid="A0170000000000000000000000000000" name="Supplier"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<relation uuid="D0220000000000000000000000000000" name_Nto1="run" name_1toN="invoices" state="1" integrity="reject">
+		<related_field kind="source">
+			<field_ref uuid="F0200003000000000000000000000000" name="runID">
+				<table_ref uuid="A0200000000000000000000000000000" name="Invoice"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0190001000000000000000000000000" name="ID">
+				<table_ref uuid="A0190000000000000000000000000000" name="BillingRun"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<relation uuid="D0230000000000000000000000000000" name_Nto1="customer" name_1toN="invoices" state="1" integrity="reject">
+		<related_field kind="source">
+			<field_ref uuid="F0200004000000000000000000000000" name="customerID">
+				<table_ref uuid="A0200000000000000000000000000000" name="Invoice"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0080001000000000000000000000000" name="ID">
+				<table_ref uuid="A0080000000000000000000000000000" name="Customer"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<relation uuid="D0240000000000000000000000000000" name_Nto1="contract" name_1toN="invoices" state="1" integrity="reject">
+		<related_field kind="source">
+			<field_ref uuid="F0200005000000000000000000000000" name="contractID">
+				<table_ref uuid="A0200000000000000000000000000000" name="Invoice"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0090001000000000000000000000000" name="ID">
+				<table_ref uuid="A0090000000000000000000000000000" name="Contract"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<relation uuid="D0250000000000000000000000000000" name_Nto1="invoice" name_1toN="lines" state="1" integrity="reject">
+		<related_field kind="source">
+			<field_ref uuid="F0210002000000000000000000000000" name="invoiceID">
+				<table_ref uuid="A0210000000000000000000000000000" name="InvoiceLine"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0200001000000000000000000000000" name="ID">
+				<table_ref uuid="A0200000000000000000000000000000" name="Invoice"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<relation uuid="D0260000000000000000000000000000" name_Nto1="invoice" name_1toN="sessions" state="1" integrity="reject">
+		<related_field kind="source">
+			<field_ref uuid="F0220002000000000000000000000000" name="invoiceID">
+				<table_ref uuid="A0220000000000000000000000000000" name="InvoiceSession"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0200001000000000000000000000000" name="ID">
+				<table_ref uuid="A0200000000000000000000000000000" name="Invoice"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<relation uuid="D0270000000000000000000000000000" name_Nto1="session" name_1toN="invoices" state="1" integrity="reject">
+		<related_field kind="source">
+			<field_ref uuid="F0220003000000000000000000000000" name="sessionID">
+				<table_ref uuid="A0220000000000000000000000000000" name="InvoiceSession"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0100001000000000000000000000000" name="ID">
+				<table_ref uuid="A0100000000000000000000000000000" name="ChargingSession"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<relation uuid="D0280000000000000000000000000000" name_Nto1="invoice" name_1toN="payments" state="1" integrity="reject">
+		<related_field kind="source">
+			<field_ref uuid="F0230002000000000000000000000000" name="invoiceID">
+				<table_ref uuid="A0230000000000000000000000000000" name="Payment"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0200001000000000000000000000000" name="ID">
+				<table_ref uuid="A0200000000000000000000000000000" name="Invoice"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<index kind="regular" unique_keys="true" uuid="C0010001000000000000000000000000" type="7">
+		<field_ref uuid="F0010001000000000000000000000000" name="ID">
+			<table_ref uuid="A0010000000000000000000000000000" name="TariffPlan"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0010002000000000000000000000000" type="7">
+		<field_ref uuid="F0010002000000000000000000000000" name="code">
+			<table_ref uuid="A0010000000000000000000000000000" name="TariffPlan"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0020001000000000000000000000000" type="7">
+		<field_ref uuid="F0020001000000000000000000000000" name="ID">
+			<table_ref uuid="A0020000000000000000000000000000" name="Station"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0020002000000000000000000000000" type="7">
+		<field_ref uuid="F0020002000000000000000000000000" name="code">
+			<table_ref uuid="A0020000000000000000000000000000" name="Station"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0020011000000000000000000000000" type="3">
+		<field_ref uuid="F0020011000000000000000000000000" name="planID">
+			<table_ref uuid="A0020000000000000000000000000000" name="Station"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0030001000000000000000000000000" type="7">
+		<field_ref uuid="F0030001000000000000000000000000" name="ID">
+			<table_ref uuid="A0030000000000000000000000000000" name="Charger"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0030002000000000000000000000000" type="3">
+		<field_ref uuid="F0030002000000000000000000000000" name="stationID">
+			<table_ref uuid="A0030000000000000000000000000000" name="Charger"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0030003000000000000000000000000" type="7">
+		<field_ref uuid="F0030003000000000000000000000000" name="code">
+			<table_ref uuid="A0030000000000000000000000000000" name="Charger"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0040001000000000000000000000000" type="7">
+		<field_ref uuid="F0040001000000000000000000000000" name="ID">
+			<table_ref uuid="A0040000000000000000000000000000" name="Connector"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0040002000000000000000000000000" type="3">
+		<field_ref uuid="F0040002000000000000000000000000" name="chargerID">
+			<table_ref uuid="A0040000000000000000000000000000" name="Connector"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0040003000000000000000000000000" type="7">
+		<field_ref uuid="F0040003000000000000000000000000" name="code">
+			<table_ref uuid="A0040000000000000000000000000000" name="Connector"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0040006000000000000000000000000" type="7">
+		<field_ref uuid="F0040006000000000000000000000000" name="status">
+			<table_ref uuid="A0040000000000000000000000000000" name="Connector"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0050001000000000000000000000000" type="7">
+		<field_ref uuid="F0050001000000000000000000000000" name="ID">
+			<table_ref uuid="A0050000000000000000000000000000" name="ConnectorEvent"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0050002000000000000000000000000" type="3">
+		<field_ref uuid="F0050002000000000000000000000000" name="connectorID">
+			<table_ref uuid="A0050000000000000000000000000000" name="ConnectorEvent"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0050003000000000000000000000000" type="7">
+		<field_ref uuid="F0050003000000000000000000000000" name="atMin">
+			<table_ref uuid="A0050000000000000000000000000000" name="ConnectorEvent"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0050004000000000000000000000000" type="7">
+		<field_ref uuid="F0050004000000000000000000000000" name="status">
+			<table_ref uuid="A0050000000000000000000000000000" name="ConnectorEvent"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0060001000000000000000000000000" type="7">
+		<field_ref uuid="F0060001000000000000000000000000" name="ID">
+			<table_ref uuid="A0060000000000000000000000000000" name="TariffVersion"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0060002000000000000000000000000" type="3">
+		<field_ref uuid="F0060002000000000000000000000000" name="planID">
+			<table_ref uuid="A0060000000000000000000000000000" name="TariffVersion"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0060004000000000000000000000000" type="7">
+		<field_ref uuid="F0060004000000000000000000000000" name="status">
+			<table_ref uuid="A0060000000000000000000000000000" name="TariffVersion"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0070001000000000000000000000000" type="7">
+		<field_ref uuid="F0070001000000000000000000000000" name="ID">
+			<table_ref uuid="A0070000000000000000000000000000" name="TariffBand"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0070002000000000000000000000000" type="3">
+		<field_ref uuid="F0070002000000000000000000000000" name="versionID">
+			<table_ref uuid="A0070000000000000000000000000000" name="TariffBand"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0080001000000000000000000000000" type="7">
+		<field_ref uuid="F0080001000000000000000000000000" name="ID">
+			<table_ref uuid="A0080000000000000000000000000000" name="Customer"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0080002000000000000000000000000" type="7">
+		<field_ref uuid="F0080002000000000000000000000000" name="code">
+			<table_ref uuid="A0080000000000000000000000000000" name="Customer"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0090001000000000000000000000000" type="7">
+		<field_ref uuid="F0090001000000000000000000000000" name="ID">
+			<table_ref uuid="A0090000000000000000000000000000" name="Contract"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0090002000000000000000000000000" type="7">
+		<field_ref uuid="F0090002000000000000000000000000" name="number">
+			<table_ref uuid="A0090000000000000000000000000000" name="Contract"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0090003000000000000000000000000" type="3">
+		<field_ref uuid="F0090003000000000000000000000000" name="customerID">
+			<table_ref uuid="A0090000000000000000000000000000" name="Contract"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0090004000000000000000000000000" type="7">
+		<field_ref uuid="F0090004000000000000000000000000" name="startMin">
+			<table_ref uuid="A0090000000000000000000000000000" name="Contract"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0090010000000000000000000000000" type="7">
+		<field_ref uuid="F0090010000000000000000000000000" name="status">
+			<table_ref uuid="A0090000000000000000000000000000" name="Contract"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0100001000000000000000000000000" type="7">
+		<field_ref uuid="F0100001000000000000000000000000" name="ID">
+			<table_ref uuid="A0100000000000000000000000000000" name="ChargingSession"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0100002000000000000000000000000" type="7">
+		<field_ref uuid="F0100002000000000000000000000000" name="number">
+			<table_ref uuid="A0100000000000000000000000000000" name="ChargingSession"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0100003000000000000000000000000" type="3">
+		<field_ref uuid="F0100003000000000000000000000000" name="connectorID">
+			<table_ref uuid="A0100000000000000000000000000000" name="ChargingSession"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0100004000000000000000000000000" type="3">
+		<field_ref uuid="F0100004000000000000000000000000" name="customerID">
+			<table_ref uuid="A0100000000000000000000000000000" name="ChargingSession"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0100005000000000000000000000000" type="3">
+		<field_ref uuid="F0100005000000000000000000000000" name="contractID">
+			<table_ref uuid="A0100000000000000000000000000000" name="ChargingSession"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0100006000000000000000000000000" type="3">
+		<field_ref uuid="F0100006000000000000000000000000" name="tariffVersionID">
+			<table_ref uuid="A0100000000000000000000000000000" name="ChargingSession"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0100007000000000000000000000000" type="7">
+		<field_ref uuid="F0100007000000000000000000000000" name="startMin">
+			<table_ref uuid="A0100000000000000000000000000000" name="ChargingSession"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0100014000000000000000000000000" type="7">
+		<field_ref uuid="F0100014000000000000000000000000" name="status">
+			<table_ref uuid="A0100000000000000000000000000000" name="ChargingSession"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0110001000000000000000000000000" type="7">
+		<field_ref uuid="F0110001000000000000000000000000" name="ID">
+			<table_ref uuid="A0110000000000000000000000000000" name="SessionBand"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0110002000000000000000000000000" type="3">
+		<field_ref uuid="F0110002000000000000000000000000" name="sessionID">
+			<table_ref uuid="A0110000000000000000000000000000" name="SessionBand"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0120001000000000000000000000000" type="7">
+		<field_ref uuid="F0120001000000000000000000000000" name="ID">
+			<table_ref uuid="A0120000000000000000000000000000" name="Fault"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0120002000000000000000000000000" type="7">
+		<field_ref uuid="F0120002000000000000000000000000" name="number">
+			<table_ref uuid="A0120000000000000000000000000000" name="Fault"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0120003000000000000000000000000" type="3">
+		<field_ref uuid="F0120003000000000000000000000000" name="connectorID">
+			<table_ref uuid="A0120000000000000000000000000000" name="Fault"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0120008000000000000000000000000" type="7">
+		<field_ref uuid="F0120008000000000000000000000000" name="status">
+			<table_ref uuid="A0120000000000000000000000000000" name="Fault"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0130001000000000000000000000000" type="7">
+		<field_ref uuid="F0130001000000000000000000000000" name="ID">
+			<table_ref uuid="A0130000000000000000000000000000" name="Skill"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0130002000000000000000000000000" type="7">
+		<field_ref uuid="F0130002000000000000000000000000" name="code">
+			<table_ref uuid="A0130000000000000000000000000000" name="Skill"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0140001000000000000000000000000" type="7">
+		<field_ref uuid="F0140001000000000000000000000000" name="ID">
+			<table_ref uuid="A0140000000000000000000000000000" name="Technician"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0140002000000000000000000000000" type="7">
+		<field_ref uuid="F0140002000000000000000000000000" name="code">
+			<table_ref uuid="A0140000000000000000000000000000" name="Technician"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0150001000000000000000000000000" type="7">
+		<field_ref uuid="F0150001000000000000000000000000" name="ID">
+			<table_ref uuid="A0150000000000000000000000000000" name="TechnicianSkill"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0150002000000000000000000000000" type="3">
+		<field_ref uuid="F0150002000000000000000000000000" name="technicianID">
+			<table_ref uuid="A0150000000000000000000000000000" name="TechnicianSkill"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0150003000000000000000000000000" type="3">
+		<field_ref uuid="F0150003000000000000000000000000" name="skillID">
+			<table_ref uuid="A0150000000000000000000000000000" name="TechnicianSkill"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0160001000000000000000000000000" type="7">
+		<field_ref uuid="F0160001000000000000000000000000" name="ID">
+			<table_ref uuid="A0160000000000000000000000000000" name="WorkOrder"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0160002000000000000000000000000" type="7">
+		<field_ref uuid="F0160002000000000000000000000000" name="number">
+			<table_ref uuid="A0160000000000000000000000000000" name="WorkOrder"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0160003000000000000000000000000" type="3">
+		<field_ref uuid="F0160003000000000000000000000000" name="stationID">
+			<table_ref uuid="A0160000000000000000000000000000" name="WorkOrder"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0160004000000000000000000000000" type="3">
+		<field_ref uuid="F0160004000000000000000000000000" name="faultID">
+			<table_ref uuid="A0160000000000000000000000000000" name="WorkOrder"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0160005000000000000000000000000" type="3">
+		<field_ref uuid="F0160005000000000000000000000000" name="technicianID">
+			<table_ref uuid="A0160000000000000000000000000000" name="WorkOrder"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0160006000000000000000000000000" type="3">
+		<field_ref uuid="F0160006000000000000000000000000" name="skillID">
+			<table_ref uuid="A0160000000000000000000000000000" name="WorkOrder"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0160010000000000000000000000000" type="7">
+		<field_ref uuid="F0160010000000000000000000000000" name="status">
+			<table_ref uuid="A0160000000000000000000000000000" name="WorkOrder"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0160014000000000000000000000000" type="7">
+		<field_ref uuid="F0160014000000000000000000000000" name="plannedStartMin">
+			<table_ref uuid="A0160000000000000000000000000000" name="WorkOrder"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0170001000000000000000000000000" type="7">
+		<field_ref uuid="F0170001000000000000000000000000" name="ID">
+			<table_ref uuid="A0170000000000000000000000000000" name="Supplier"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0170002000000000000000000000000" type="7">
+		<field_ref uuid="F0170002000000000000000000000000" name="code">
+			<table_ref uuid="A0170000000000000000000000000000" name="Supplier"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0180001000000000000000000000000" type="7">
+		<field_ref uuid="F0180001000000000000000000000000" name="ID">
+			<table_ref uuid="A0180000000000000000000000000000" name="EnergyPurchase"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0180002000000000000000000000000" type="7">
+		<field_ref uuid="F0180002000000000000000000000000" name="reference">
+			<table_ref uuid="A0180000000000000000000000000000" name="EnergyPurchase"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0180003000000000000000000000000" type="3">
+		<field_ref uuid="F0180003000000000000000000000000" name="stationID">
+			<table_ref uuid="A0180000000000000000000000000000" name="EnergyPurchase"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0180004000000000000000000000000" type="3">
+		<field_ref uuid="F0180004000000000000000000000000" name="supplierID">
+			<table_ref uuid="A0180000000000000000000000000000" name="EnergyPurchase"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0180005000000000000000000000000" type="7">
+		<field_ref uuid="F0180005000000000000000000000000" name="periodFromMin">
+			<table_ref uuid="A0180000000000000000000000000000" name="EnergyPurchase"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0180011000000000000000000000000" type="7">
+		<field_ref uuid="F0180011000000000000000000000000" name="status">
+			<table_ref uuid="A0180000000000000000000000000000" name="EnergyPurchase"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0190001000000000000000000000000" type="7">
+		<field_ref uuid="F0190001000000000000000000000000" name="ID">
+			<table_ref uuid="A0190000000000000000000000000000" name="BillingRun"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0190002000000000000000000000000" type="7">
+		<field_ref uuid="F0190002000000000000000000000000" name="number">
+			<table_ref uuid="A0190000000000000000000000000000" name="BillingRun"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0190003000000000000000000000000" type="7">
+		<field_ref uuid="F0190003000000000000000000000000" name="periodFromMin">
+			<table_ref uuid="A0190000000000000000000000000000" name="BillingRun"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0200001000000000000000000000000" type="7">
+		<field_ref uuid="F0200001000000000000000000000000" name="ID">
+			<table_ref uuid="A0200000000000000000000000000000" name="Invoice"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0200002000000000000000000000000" type="7">
+		<field_ref uuid="F0200002000000000000000000000000" name="number">
+			<table_ref uuid="A0200000000000000000000000000000" name="Invoice"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0200003000000000000000000000000" type="3">
+		<field_ref uuid="F0200003000000000000000000000000" name="runID">
+			<table_ref uuid="A0200000000000000000000000000000" name="Invoice"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0200004000000000000000000000000" type="3">
+		<field_ref uuid="F0200004000000000000000000000000" name="customerID">
+			<table_ref uuid="A0200000000000000000000000000000" name="Invoice"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0200005000000000000000000000000" type="3">
+		<field_ref uuid="F0200005000000000000000000000000" name="contractID">
+			<table_ref uuid="A0200000000000000000000000000000" name="Invoice"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0200007000000000000000000000000" type="7">
+		<field_ref uuid="F0200007000000000000000000000000" name="status">
+			<table_ref uuid="A0200000000000000000000000000000" name="Invoice"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0200011000000000000000000000000" type="7">
+		<field_ref uuid="F0200011000000000000000000000000" name="periodFromMin">
+			<table_ref uuid="A0200000000000000000000000000000" name="Invoice"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0210001000000000000000000000000" type="7">
+		<field_ref uuid="F0210001000000000000000000000000" name="ID">
+			<table_ref uuid="A0210000000000000000000000000000" name="InvoiceLine"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0210002000000000000000000000000" type="3">
+		<field_ref uuid="F0210002000000000000000000000000" name="invoiceID">
+			<table_ref uuid="A0210000000000000000000000000000" name="InvoiceLine"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0220001000000000000000000000000" type="7">
+		<field_ref uuid="F0220001000000000000000000000000" name="ID">
+			<table_ref uuid="A0220000000000000000000000000000" name="InvoiceSession"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0220002000000000000000000000000" type="3">
+		<field_ref uuid="F0220002000000000000000000000000" name="invoiceID">
+			<table_ref uuid="A0220000000000000000000000000000" name="InvoiceSession"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0220003000000000000000000000000" type="3">
+		<field_ref uuid="F0220003000000000000000000000000" name="sessionID">
+			<table_ref uuid="A0220000000000000000000000000000" name="InvoiceSession"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0230001000000000000000000000000" type="7">
+		<field_ref uuid="F0230001000000000000000000000000" name="ID">
+			<table_ref uuid="A0230000000000000000000000000000" name="Payment"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0230002000000000000000000000000" type="3">
+		<field_ref uuid="F0230002000000000000000000000000" name="invoiceID">
+			<table_ref uuid="A0230000000000000000000000000000" name="Payment"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0240001000000000000000000000000" type="7">
+		<field_ref uuid="F0240001000000000000000000000000" name="ID">
+			<table_ref uuid="A0240000000000000000000000000000" name="AuditEvent"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0240003000000000000000000000000" type="7">
+		<field_ref uuid="F0240003000000000000000000000000" name="subjectID">
+			<table_ref uuid="A0240000000000000000000000000000" name="AuditEvent"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0240004000000000000000000000000" type="7">
+		<field_ref uuid="F0240004000000000000000000000000" name="atMin">
+			<table_ref uuid="A0240000000000000000000000000000" name="AuditEvent"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0250001000000000000000000000000" type="7">
+		<field_ref uuid="F0250001000000000000000000000000" name="ID">
+			<table_ref uuid="A0250000000000000000000000000000" name="Counter"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0250002000000000000000000000000" type="7">
+		<field_ref uuid="F0250002000000000000000000000000" name="key">
+			<table_ref uuid="A0250000000000000000000000000000" name="Counter"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0260001000000000000000000000000" type="7">
+		<field_ref uuid="F0260001000000000000000000000000" name="ID">
+			<table_ref uuid="A0260000000000000000000000000000" name="MarketPrice"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0260002000000000000000000000000" type="7">
+		<field_ref uuid="F0260002000000000000000000000000" name="slotMin">
+			<table_ref uuid="A0260000000000000000000000000000" name="MarketPrice"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0270001000000000000000000000000" type="7">
+		<field_ref uuid="F0270001000000000000000000000000" name="ID">
+			<table_ref uuid="A0270000000000000000000000000000" name="CarbonSlot"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0270002000000000000000000000000" type="7">
+		<field_ref uuid="F0270002000000000000000000000000" name="slotMin">
+			<table_ref uuid="A0270000000000000000000000000000" name="CarbonSlot"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0280001000000000000000000000000" type="7">
+		<field_ref uuid="F0280001000000000000000000000000" name="ID">
+			<table_ref uuid="A0280000000000000000000000000000" name="WeatherHour"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0280002000000000000000000000000" type="7">
+		<field_ref uuid="F0280002000000000000000000000000" name="hourMin">
+			<table_ref uuid="A0280000000000000000000000000000" name="WeatherHour"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0290001000000000000000000000000" type="7">
+		<field_ref uuid="F0290001000000000000000000000000" name="ID">
+			<table_ref uuid="A0290000000000000000000000000000" name="PublicCharger"/>
+		</field_ref>
+	</index>
+	<base_extra>
+		<journal_file journal_file_enabled="false"/>
+	</base_extra>
+</base>
