@@ -12,7 +12,7 @@
 
 **Testing**
 - Tested on macOS with 4D 21.3 LTS. Windows, client/server and a built (compiled, merged) application were not tested.
-- GUI checks used posted mouse clicks and keystrokes on a few controls. Dialogs, file pickers, print preview and double-clicks were not exercised.
+- GUI checks used posted mouse clicks and keystrokes on a few controls. Dialogs, file pickers, print preview and double-clicks were not exercised. Posted input to the map and keyboard only arrives while 4D is the active application, so `Scripts/capture.sh` brings it to the front.
 - tool4d cannot render SVG, so headless tests check the SVG source; rendering was checked in the full application.
 - Speed was only checked with the sample data (about 17,000 sessions).
 

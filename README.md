@@ -49,7 +49,7 @@ The tour has nine steps on real records; **Do it for me** performs each one.
 ```sh
 Scripts/test.sh
 ```
-Compiles, runs the acceptance tests on a new data file, then reopens it. `Scripts/capture.sh` drives the full 4D application, with the screen unlocked and 4D left in front: live API calls, PDFs, screenshots, posted input, reset and tour. `Scripts/launch.sh` starts it as a user would. Set `TOOL4D` or `FOURD_APP` if 4D is elsewhere.
+Compiles, runs the acceptance tests on a new data file, then reopens it. `Scripts/capture.sh` drives the full 4D application, and needs an unlocked screen (it brings 4D to the front for the input checks): live API calls, PDFs, screenshots, posted input, reset and tour. `Scripts/launch.sh` starts it as a user would. Set `TOOL4D` or `FOURD_APP` if 4D is elsewhere.
 
 | Check | Kind | Result | Evidence |
 |---|---|---|---|
@@ -60,8 +60,7 @@ Compiles, runs the acceptance tests on a new data file, then reopens it. `Script
 | Form schema, form audits, language server, catalog DTD | static | pass; one advisory on the dialog's default button | 4D skills tools |
 | Live API calls | real runtime | 4/4 | [api-run.json](Evidence/api-run.json) |
 | PDFs | real runtime | 5 documents | [pdf-run.json](Evidence/pdf-run.json) |
-| Clicks, keyboard, reset and full tour | real window, posted by code | 9/9 at commit `97a54e3` | [gui-clicks.json](Evidence/gui-clicks.json) |
-| Same, after the two later fixes | real window | reset and tour 5/5; clicks and keyboard **not confirmed** (screen was locked) | [gui-clicks-rerun.json](Evidence/gui-clicks-rerun.json) |
+| Clicks, keyboard, reset and full tour | real window, posted by code | 9/9 | [gui-clicks.json](Evidence/gui-clicks.json) |
 | Normal launch, new and existing data | real runtime | window opens | observed, not recorded |
 | Dialogs, print preview, double-clicks | — | **not tested** | |
 | Windows, client/server, built application | — | **not tested** | |
@@ -71,17 +70,17 @@ Compiles, runs the acceptance tests on a new data file, then reopens it. `Script
 
 ## Tokens and work time
 <!-- metrics -->
-Model: Claude Opus 5.6 in Claude Code, one session, no subagents. Measured from the session transcript at 2026-12-26 16:01 UTC with [Scripts/usage.py](Scripts/usage.py).
+Model: Claude Opus 5.6 in Claude Code, one session, no subagents. Measured from the session transcript at 2026-12-26 21:21 UTC with [Scripts/usage.py](Scripts/usage.py).
 
 | Tokens | Whole session |
 |---|---:|
-| Input, uncached | 146 |
-| Input, written to cache | 770,543 |
-| Input, read from cache | 15,776,433 |
-| Output | 237,398 |
-| **Total** | **16,784,520** |
+| Input, uncached | 176 |
+| Input, written to cache | 960,786 |
+| Input, read from cache | 18,518,294 |
+| Output | 251,992 |
+| **Total** | **19,731,248** |
 
-**Work time:** about 50 minutes, including tool runs and excluding waits for the next instruction. The session covers a short OpenRouter check and the whole assignment.
+**Work time:** about 371 minutes, including tool runs and excluding waits for the next instruction. The session covers a short OpenRouter check and the whole assignment.
 
 Not counted: requests after the measurement, and the automatic summary of the conversation if the transcript does not log it.
 <!-- /metrics -->
