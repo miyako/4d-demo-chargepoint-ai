@@ -65,7 +65,8 @@ Compiles, runs the acceptance tests on a new data file, then reopens it. `Script
 | Compiled project file (`.4DZ`), same tests | automated, headless | 123/123 and 4/4 | [compiled-results.json](Evidence/compiled-results.json) |
 | Print preview, five documents | real window, viewed | opens in macOS Preview with the right pages | observed, not recorded |
 | Normal launch, new and existing data | real runtime | window opens | observed, not recorded |
-| Save panel for CSV | real window, viewed | opens with the right name; **saving through it not tested** | observed, not recorded |
+| Save panels: CSV from Search, PDF from Billing | real window, by hand | both save | observed, not recorded |
+| Double-click on a supplier bill | real mouse, by hand | lists its sessions | observed, not recorded |
 | Windows, client/server, standalone application | — | **not tested** | |
 
 ## Documentation
