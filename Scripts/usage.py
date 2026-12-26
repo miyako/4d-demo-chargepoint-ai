@@ -2,7 +2,8 @@
 """Sum tokens and working time from a Claude Code session transcript: usage.py <session.jsonl>
 
 A streamed reply is logged several times with the same message ID; the last record holds its final usage.
-Working time adds the gaps between consecutive records, leaving out waits before a message from the user."""
+Working time adds the gaps between consecutive records, leaving out waits before a message from the user and any gap over
+ten minutes, the longest a single command may run here: a longer gap means the session was idle."""
 import json, sys
 from datetime import datetime
 use, last, busy, first = {}, None, 0.0, None
@@ -12,7 +13,7 @@ for line in open(sys.argv[1]):
         t = datetime.fromisoformat(r["timestamp"].replace("Z", "+00:00"))
         c = (r.get("message") or {}).get("content")
         typed = r.get("type") == "user" and not r.get("isMeta") and not (isinstance(c, list) and any(x.get("type") == "tool_result" for x in c if isinstance(x, dict)))
-        if last and t > last and not typed:
+        if last and t > last and not typed and (t - last).total_seconds() <= 600:
             busy += (t - last).total_seconds()
         first = first or t
         last = max(last or t, t)
