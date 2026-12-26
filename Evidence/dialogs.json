@@ -1,0 +1,172 @@
+[
+	{
+		"action": "Select a connector in the list",
+		"passed": true,
+		"result": ""
+	},
+	{
+		"action": "Start session: Escape cancels",
+		"passed": true,
+		"result": ""
+	},
+	{
+		"action": "Start session: Return accepts",
+		"passed": true,
+		"result": "Session started on PLY-1B."
+	},
+	{
+		"action": "Reselect the charging connector",
+		"passed": true,
+		"result": "Session started on PLY-1B."
+	},
+	{
+		"action": "End session: typed energy is stored",
+		"passed": true,
+		"result": "Session ended, £0.24 net."
+	},
+	{
+		"action": "Select a connector to report",
+		"passed": true,
+		"result": "Session ended, £0.24 net."
+	},
+	{
+		"action": "Report a fault: typed description is stored",
+		"passed": true,
+		"result": "Fault recorded and work order raised. Plan the visit in Dispatch."
+	},
+	{
+		"action": "Select a connector to withdraw",
+		"passed": true,
+		"result": "Fault recorded and work order raised. Plan the visit in Dispatch."
+	},
+	{
+		"action": "Take offline: reason asked and applied",
+		"passed": true,
+		"result": "Taken offline."
+	},
+	{
+		"action": "Double-click an attention line opens Dispatch",
+		"passed": true,
+		"result": " row none, page 4"
+	},
+	{
+		"action": "Cancel work: Escape keeps it",
+		"passed": true,
+		"result": ""
+	},
+	{
+		"action": "Cancel work: reason accepted",
+		"passed": true,
+		"result": "Cancelled."
+	},
+	{
+		"action": "Plan a visit by clicking the board",
+		"passed": true,
+		"result": "Visit planned with Morwenna Hale, Sun 27 Dec 08:00. Within the due time."
+	},
+	{
+		"action": "Record arrival",
+		"passed": true,
+		"result": "Arrival recorded."
+	},
+	{
+		"action": "Complete work: typed record is stored",
+		"passed": true,
+		"result": "Completed. The connector is back in use if no other fault is open."
+	},
+	{
+		"action": "Select a held session",
+		"passed": true,
+		"result": ""
+	},
+	{
+		"action": "Release a held session with a reason",
+		"passed": true,
+		"result": "1 session(s) released to billing."
+	},
+	{
+		"action": "Issue invoices: Escape issues nothing",
+		"passed": true,
+		"result": "1 session(s) released to billing."
+	},
+	{
+		"action": "Issue invoices: Return issues the run",
+		"passed": true,
+		"result": "BR-0004: 16 invoice(s), £20,667.54 net."
+	},
+	{
+		"action": "Record a part payment",
+		"passed": true,
+		"result": "Payment recorded."
+	},
+	{
+		"action": "Select an unpaid invoice",
+		"passed": true,
+		"result": ""
+	},
+	{
+		"action": "Issue a credit note with its reason",
+		"passed": true,
+		"result": "Credit note CN-2026-00065 issued. The sessions can be invoiced again."
+	},
+	{
+		"action": "Select a supplier bill",
+		"passed": true,
+		"result": ""
+	},
+	{
+		"action": "Dispute a supplier bill with a reason",
+		"passed": true,
+		"result": "TDL-BAR-1035 is now disputed."
+	},
+	{
+		"action": "Double-click a supplier bill lists its sessions",
+		"passed": false,
+		"result": "TDL-BAR-1035 is now disputed. row set, page 6"
+	},
+	{
+		"action": "Double-click another supplier bill",
+		"passed": false,
+		"result": " row set, page 6"
+	},
+	{
+		"action": "Double-click a search result opens it",
+		"passed": true,
+		"result": " row set, page 4"
+	},
+	{
+		"action": "Save a search under a typed name",
+		"passed": true,
+		"result": ""
+	},
+	{
+		"action": "Double-click a ranked station opens the map",
+		"passed": true,
+		"result": "Taken offline. row set, page 1"
+	},
+	{
+		"action": "Draft a tariff",
+		"passed": true,
+		"result": "Draft opened as a copy of the version in force. Change prices, simulate, then publish."
+	},
+	{
+		"action": "Publish a tariff on the proposed day",
+		"passed": true,
+		"result": "Published. The earlier version stays in force until then."
+	},
+	{
+		"action": "Reset: Escape keeps the data",
+		"passed": true,
+		"result": ""
+	},
+	{
+		"action": "Reset: a stray Return keeps the data",
+		"passed": true,
+		"result": ""
+	},
+	{
+		"action": "Reset: the typed word rebuilds",
+		"passed": false,
+		"result": ""
+	}
+]

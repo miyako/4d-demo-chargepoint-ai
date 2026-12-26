@@ -1,0 +1,10 @@
+{
+ "test-results": {
+  "passed": 123,
+  "total": 123
+ },
+ "reopen-results": {
+  "passed": 4,
+  "total": 4
+ }
+}

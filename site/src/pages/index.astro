@@ -110,9 +110,9 @@ const papers = [
         <dl>
           <div><dt>{tests.passed}/{tests.total}</dt><dd>automated tests on a new data file</dd></div>
           <div><dt>{reopen.passed}/{reopen.total}</dt><dd>checks after closing and reopening it</dd></div>
-          <div><dt>{gui.filter((g) => g.passed).length}/{gui.length}</dt><dd>checks in the running window: clicks, keyboard, reset and the whole tour</dd></div>
+          <div><dt>{gui.filter((g) => g.passed).length}/{gui.length}</dt><dd>checks in the running window: clicks, keyboard, reset and the whole tour (before the latest fixes)</dd></div>
         </dl>
-        <p class="limits">Not tested: Windows, client/server and a built application. <a href={repo + "/blob/main/docs/LIMITATIONS.md"}>All limitations</a></p>
+        <p class="limits">Not tested: Windows, client/server and a standalone application. One double-click problem is open. <a href={repo + "/blob/main/docs/LIMITATIONS.md"}>All limitations</a></p>
       </div>
     </section>
 

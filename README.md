@@ -30,7 +30,7 @@ Requires **4D 21.3 LTS**. No plug-ins or components.
 2. Open `Project/ChargePoint.4DProject` in 4D and choose **New data file**.
 3. The sample network is built around the current time (a few seconds). Press **Guided tour**.
 
-Existing data is never overwritten at startup. *Settings ▸ Reset demonstration data* deletes everything, after confirmation.
+Existing data is never overwritten at startup. *Settings ▸ Reset demonstration data* deletes everything, after you type RESET.
 
 ## Walkthrough
 The tour has nine steps on real records; **Do it for me** performs each one.
@@ -49,38 +49,42 @@ The tour has nine steps on real records; **Do it for me** performs each one.
 ```sh
 Scripts/test.sh
 ```
-Compiles, runs the acceptance tests on a new data file, then reopens it. `Scripts/capture.sh` drives the full 4D application, and needs an unlocked screen (it brings 4D to the front for the input checks): live API calls, PDFs, screenshots, posted input, reset and tour. `Scripts/launch.sh` starts it as a user would. Set `TOOL4D` or `FOURD_APP` if 4D is elsewhere.
+Compiles, runs the acceptance tests on a new data file, then reopens it. `Scripts/capture.sh` drives the full 4D application, and needs an unlocked screen (it brings 4D to the front for the input checks): live API calls, PDFs, screenshots, posted input, reset and tour. `Scripts/dialogs.sh` answers the dialogs and double-clicks the lists. `Scripts/build.sh` builds the compiled project file and tests it. `Scripts/launch.sh` starts it as a user would. Set `TOOL4D` or `FOURD_APP` if 4D is elsewhere.
 
 | Check | Kind | Result | Evidence |
 |---|---|---|---|
 | Whole-project compile | compiler | no errors or warnings | [compile.json](Evidence/compile.json) |
-| Acceptance tests, fresh data | automated, headless | 122/122 | [test-results.json](Evidence/test-results.json) |
+| Acceptance tests, fresh data | automated, headless | 123/123 | [test-results.json](Evidence/test-results.json) |
 | Reopen the same data | automated, headless | 4/4 | [reopen-results.json](Evidence/reopen-results.json) |
 | Load every form | headless runtime | 8/8 | [forms.json](Evidence/forms.json) |
 | Form schema, form audits, language server, catalog DTD | static | pass; one advisory on the dialog's default button | 4D skills tools |
 | Live API calls | real runtime | 4/4 | [api-run.json](Evidence/api-run.json) |
 | PDFs | real runtime | 5 documents | [pdf-run.json](Evidence/pdf-run.json) |
-| Clicks, keyboard, reset and full tour | real window, posted by code | 9/9 | [gui-clicks.json](Evidence/gui-clicks.json) |
+| Clicks, keyboard, reset and full tour | real window, posted by code | 9/9 at commit `2c7d492` | [gui-clicks.json](Evidence/gui-clicks.json) |
+| Same, after the later fixes | real window | reset and tour 5/5; the 4 click and keyboard checks need a rerun (the screen was locked) | [gui-clicks-rerun.json](Evidence/gui-clicks-rerun.json) |
+| Dialogs and double-clicks | real window, posted by code | 31/34; 2 failures are open, 1 needs a rerun (see [Limitations](docs/LIMITATIONS.md)) | [dialogs.json](Evidence/dialogs.json) |
+| Compiled project file (`.4DZ`), same tests | automated, headless | 123/123 and 4/4 | [compiled-results.json](Evidence/compiled-results.json) |
+| Print preview, invoice and work order | real runtime | opens in macOS Preview; pages not looked at | observed, not recorded |
 | Normal launch, new and existing data | real runtime | window opens | observed, not recorded |
-| Dialogs, print preview, double-clicks | — | **not tested** | |
-| Windows, client/server, built application | — | **not tested** | |
+| File pickers | — | **not tested** | |
+| Windows, client/server, standalone application | — | **not tested** | |
 
 ## Documentation
 [Domain and schema](docs/DOMAIN.md) · [Architecture](docs/ARCHITECTURE.md) · [Design](docs/DESIGN.md) · [External data](docs/API.md) · [User guide](docs/USER_GUIDE.md) · [Limitations](docs/LIMITATIONS.md)
 
 ## Tokens and work time
 <!-- metrics -->
-Model: Claude Opus 5.6 in Claude Code, one session, no subagents. Measured from the session transcript at 2026-12-26 21:23 UTC with [Scripts/usage.py](Scripts/usage.py).
+Model: Claude Opus 5.6 in Claude Code, one session, no subagents. Measured from the session transcript at 2026-12-26 21:57 UTC with [Scripts/usage.py](Scripts/usage.py).
 
 | Tokens | Whole session |
 |---|---:|
-| Input, uncached | 178 |
-| Input, written to cache | 962,732 |
-| Input, read from cache | 18,747,359 |
-| Output | 252,983 |
-| **Total** | **19,963,252** |
+| Input, uncached | 228 |
+| Input, written to cache | 1,056,885 |
+| Input, read from cache | 24,964,346 |
+| Output | 287,709 |
+| **Total** | **26,309,168** |
 
-**Work time:** about 66 minutes, including tool runs and excluding waits for the next instruction. The session covers a short OpenRouter check and the whole assignment.
+**Work time:** about 82 minutes, including tool runs and excluding waits for the next instruction. The session covers a short OpenRouter check and the whole assignment.
 
 Not counted: requests after the measurement, and the automatic summary of the conversation if the transcript does not log it.
 <!-- /metrics -->

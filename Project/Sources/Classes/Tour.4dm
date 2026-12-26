@@ -35,6 +35,10 @@ Function enter($s : cs.Shell; $step : Integer)
 			$s.go(1)
 	End case
 
+// The first session held only because Kestrel's contract had lapsed; one with a bad meter reading stays held.
+Function lapsed($held : Collection) : Object
+	return $held.query("customer = :1 and why = :2"; "Kestrel@"; "Contract@").first()
+
 Function act($s : cs.Shell; $step : Integer)
 	var $w : cs.WorkOrderEntity:=This.order()
 	Case of
@@ -58,7 +62,7 @@ Function act($s : cs.Shell; $step : Integer)
 				$s.ene.decide("Disputed"; "Billed energy is 17 % above the station meters; please check the import reading.")
 			End if
 		: ($step=6)
-			var $held : Object:=$s.bil.held.query("customer = :1"; "Kestrel@").first()
+			var $held : Object:=This.lapsed($s.bil.held)
 			If ($held=Null)
 				$s.bil.message:="These sessions have already been released."
 			Else

@@ -81,13 +81,18 @@ Function clicked($name : Text)
 			This.load()
 			This.feedMessage:=$r.success ? (String($r.count)+" rows stored.") : ("Not updated, the stored copy is kept. "+$r.message)
 		: ($name="btn_reset")
-			CONFIRM("Delete every business record, including anything you entered, and build the synthetic network again?"; "Delete and rebuild"; "Keep my data")
-			If (OK=1)
-				$r:=cs.Seeder.new(This.now()).reset()
-				If (Not($r.success))
-					ALERT($r.message)
+			// A typed word, because a stray Return must not be able to delete everything.
+			var $ask : cs.Ask:=cs.Ask.new("Reset demonstration data"; "Deletes every business record, including anything you entered, and builds the synthetic network again."; [{label: "Type RESET"; text: ""}])
+			If ($ask.show())
+				If (Uppercase($ask.answer(0))="RESET")
+					$r:=cs.Seeder.new(This.now()).reset()
+					If (Not($r.success))
+						ALERT($r.message)
+					End if
+					This.shell.restart()
+				Else
+					This.feedMessage:="Nothing was deleted: the word RESET was not typed."
 				End if
-				This.shell.restart()
 			End if
 	End case
 

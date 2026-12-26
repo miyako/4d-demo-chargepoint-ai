@@ -11,8 +11,10 @@
 - Technicians work the same shift every day; there is no holiday calendar.
 
 **Testing**
-- Tested on macOS with 4D 21.3 LTS. Windows, client/server and a built (compiled, merged) application were not tested.
-- GUI checks used posted mouse clicks and keystrokes on a few controls. Dialogs, file pickers, print preview and double-clicks were not exercised. Posted input to the map and keyboard only arrives while 4D is the active application, so `Scripts/capture.sh` brings it to the front.
+- Tested on macOS with 4D 21.3 LTS. The compiled project file (`.4DZ`) passes the same tests. Windows, client/server and a standalone application were not tested; building one needs the 4D Volume Desktop of the same version.
+- **Open problem:** double-clicking a supplier bill on the Energy page did not open its sessions in the posted-click test (2 of 2 attempts). The same action works when called directly, and double-clicks on three other lists work, so the cause is not known yet. Until then, search for the station's sessions in Search.
+- GUI checks used posted clicks and keystrokes, not a person. File pickers were not exercised. Print preview was run for two of the five documents without errors, but its pages were not looked at. The last dialog check, rebuilding the data after typing RESET, ran while the screen was locked and needs repeating.
+- Posted input to the map and keyboard only arrives while the screen is unlocked and 4D is the active application, so the scripts bring it to the front.
 - tool4d cannot render SVG, so headless tests check the SVG source; rendering was checked in the full application.
 - Speed was only checked with the sample data (about 17,000 sessions).
 

@@ -140,5 +140,10 @@ Function tourResult($s : cs.Shell)
 	This.clicks.push({action: "Tour: charger repaired and back in service"; passed: ($bod.status="Available") && (cs.Tour.me.order().status="Completed"); result: $bod.status})
 	This.clicks.push({action: "Tour: draft tariff with a 69p peak"; passed: ($draft#Null) && ($draft.bands.query("label = :1"; "Peak").first().pricePerKWh=0.69); result: ($draft=Null) ? "none" : ("version "+String($draft.version))})
 	This.clicks.push({action: "Tour: Launceston bill disputed"; passed: ds.EnergyPurchase.query("status = :1 and station.code = :2"; "Disputed"; "LAU").length=1; result: ""})
-	var $kestrel : Integer:=ds.InvoiceSession.query("invoice.customer.name = :1 and invoice.periodFromMin = :2"; "Kestrel@"; $from).length
-	This.clicks.push({action: "Tour: month closed, released sessions invoiced"; passed: (ds.Invoice.query("periodFromMin = :1"; $from).length=16) && ($kestrel=ds.ChargingSession.query("customer.name = :1 and startMin >= :2 and startMin < :3"; "Kestrel@"; $from; cs.Clock.me.monthStart(cs.Clock.me.now(); 0)).length); result: String(ds.Invoice.query("periodFromMin = :1"; $from).length)+" invoices"})
+	// Every Kestrel session is invoiced except those whose own readings still need a decision.
+	var $to : Integer:=cs.Clock.me.monthStart(cs.Clock.me.now(); 0)
+	var $billed : Integer:=ds.InvoiceSession.query("invoice.customer.name = :1 and invoice.periodFromMin = :2"; "Kestrel@"; $from).length
+	var $all : Integer:=ds.ChargingSession.query("customer.name = :1 and startMin >= :2 and startMin < :3"; "Kestrel@"; $from; $to).length
+	var $left : Collection:=cs.Billing.me.exceptions($from; $to).query("customer = :1"; "Kestrel@")
+	var $n : Integer:=ds.Invoice.query("periodFromMin = :1"; $from).length
+	This.clicks.push({action: "Tour: month closed, released sessions invoiced"; passed: ($n=16) && ($billed=($all-$left.length)) && (cs.Tour.me.lapsed($left)=Null); result: String($n)+" invoices, "+String($billed)+" of "+String($all)+" Kestrel sessions, "+String($left.length)+" still held for their readings"})

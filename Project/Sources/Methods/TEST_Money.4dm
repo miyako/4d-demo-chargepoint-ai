@@ -8,6 +8,7 @@ var $held : Collection:=cs.Billing.me.exceptions($from; $to)
 TEST_Check($r; "billing: meter, power and contract exceptions are held"; ($held.query("why = :1"; "Meter@").length=2) && ($held.query("why = :1"; "Too much@").length=1) && ($held.query("customer = :1"; "Kestrel@").length>5); String($held.length))
 TEST_Check($r; "billing: the current month cannot be billed"; Not(cs.Billing.me.run($to; cs.Clock.me.monthStart($now; 1); $now; $me).success); "")
 TEST_Check($r; "billing: release needs a reason"; Not(cs.Billing.me.releaseAll([$held[0].id]; ""; $now; $me).success); "")
+TEST_Check($r; "tour: the lapsed contract is chosen, not an earlier bad reading"; cs.Tour.me.lapsed([{id: 1; customer: "Kestrel Couriers"; why: "Meters show 12 kWh, session 19 kWh; Contract C-0007 was not in force"}; {id: 2; customer: "Kestrel Couriers"; why: "Contract C-0007 was not in force"}]).id=2; "")
 var $plan : Object:=cs.Billing.me.preview($from; $to)
 var $count : Integer:=ds.Invoice.all().length
 $x:=cs.Billing.me.run($from; $to; $now; $me)

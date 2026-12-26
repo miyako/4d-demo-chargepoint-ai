@@ -13,7 +13,7 @@ Press **Guided tour**, then **Do it for me** and **Next** at each step. It works
 6. Dispute a supplier bill that exceeds the meters.
 7. Release the sessions of a lapsed contract, with a reason.
 8. Issue the month's invoices.
-9. Finish. *Settings ▸ Reset demonstration data* starts again.
+9. Finish. *Settings ▸ Reset demonstration data* starts again; type RESET to confirm.
 
 ## Workspaces
 
