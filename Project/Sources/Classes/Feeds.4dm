@@ -125,7 +125,9 @@ Function _store($dataclass : 4D.DataClass; $rows : Collection; $url : Text) : Ob
 	return cs.Db.me.atomic(Formula(cs.Feeds.me._replace($dataclass; $rows; $url)))
 
 Function _replace($dataclass : 4D.DataClass; $rows : Collection; $url : Text) : Object
-	$dataclass.all().drop()
+	If ($dataclass.all().drop().length>0)
+		throw(1502; "Another session is using the stored copy; it is kept. Try again shortly.")
+	End if
 	var $row : Object
 	var $when : Text:=This.stamp()
 	For each ($row; $rows)

@@ -1,0 +1,47 @@
+[
+	{
+		"action": "Click on the Energy button of the rail",
+		"passed": true,
+		"result": "page 6"
+	},
+	{
+		"action": "Click on Exeter Gateway on the map",
+		"passed": false,
+		"result": "Choose a station"
+	},
+	{
+		"action": "Click on the second tariff plan",
+		"passed": true,
+		"result": "3"
+	},
+	{
+		"action": "⌘4 on the keyboard",
+		"passed": false,
+		"result": "page 1"
+	},
+	{
+		"action": "Reset demonstration data",
+		"passed": true,
+		"result": "17028 sessions"
+	},
+	{
+		"action": "Tour: charger repaired and back in service",
+		"passed": true,
+		"result": "Available"
+	},
+	{
+		"action": "Tour: draft tariff with a 69p peak",
+		"passed": true,
+		"result": "version 3"
+	},
+	{
+		"action": "Tour: Launceston bill disputed",
+		"passed": true,
+		"result": ""
+	},
+	{
+		"action": "Tour: month closed, released sessions invoiced",
+		"passed": true,
+		"result": "16 invoices"
+	}
+]

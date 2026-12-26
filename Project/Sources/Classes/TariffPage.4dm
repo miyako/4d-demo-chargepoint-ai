@@ -133,15 +133,7 @@ Function clicked($name : Text)
 			var $gaps : Collection:=cs.TariffService.me.coverageProblems($v)
 			This.report($r; "Band saved."+(($gaps.length>0) ? (" Before publishing: "+$gaps.slice(0; 3).join(" ")) : ""))
 		: ($name="btn_setfees")
-			$v.sessionFee:=Round(This.sessionFee; 2)
-			$v.idleFeePerMin:=Round(This.idleFee; 3)
-			$v.idleGraceMin:=This.grace
-			If (This.sessionFee<0) || (This.idleFee<0) || (This.grace<0)
-				This.message:="Fees and free minutes cannot be negative."
-			Else
-				$r:=$v.save()
-				This.report({success: $r.success; message: String($r.statusText)}; "Fees saved.")
-			End if
+			This.report(cs.TariffService.me.setFees($v; This.sessionFee; This.idleFee; This.grace); "Fees saved.")
 		: ($name="btn_publish")
 			var $ask : cs.Ask:=cs.Ask.new("Publish version "+String($v.version); "A published version cannot be edited. It applies from midnight on this day to sessions that start after it."; [{label: "First day"; text: String(Current date+7; Internal date short)}])
 			If ($ask.show())

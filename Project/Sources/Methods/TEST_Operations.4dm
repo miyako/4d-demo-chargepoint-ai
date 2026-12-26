@@ -12,6 +12,12 @@ TEST_Check($r; "tariff: a second draft is not created"; cs.TariffService.me.newD
 var $live : cs.TariffBandEntity:=cs.TariffService.me.versionAt($plan.ID; $now).bands.first()
 $x:=cs.TariffService.me.setBand($live; $live.fromHour; $live.toHour; 0.99; $me)
 TEST_Check($r; "tariff: published prices cannot be edited"; Not($x.success); $x.message)
+$x:=cs.TariffService.me.setFees($draft; -1; 0.1; 5)
+TEST_Check($r; "tariff: a refused fee leaves the draft unchanged"; Not($x.success) && ($draft.sessionFee>=0); $x.message)
+$x:=cs.TariffService.me.setFees(cs.TariffService.me.versionAt($plan.ID; $now); 9; 0.1; 5)
+TEST_Check($r; "tariff: published fees cannot be edited"; Not($x.success); $x.message)
+$x:=cs.TariffService.me.setFees($draft; 0.25; 0.1; 5)
+TEST_Check($r; "tariff: draft fees are stored"; $x.success && (ds.TariffVersion.query("ID = :1 and sessionFee = :2"; $draft.ID; 0.25).length=1); String($x.message))
 var $peak : cs.TariffBandEntity:=$draft.bands.query("label = :1"; "Peak").first()
 $x:=cs.TariffService.me.setBand($peak; 16; 21; 0.5; $me)
 $x:=cs.TariffService.me.publish($draft; $now+10080; $now; $me)
@@ -85,7 +91,7 @@ TEST_Check($r; "dispatch: the suggestion is itself bookable"; cs.Dispatch.me.pro
 // A real second process holds the technician.
 var $locked : 4D.Signal:=New signal
 var $release : 4D.Signal:=New signal
-CALL WORKER("locker"; "TEST_Lock"; $x.technicianID; $locked; $release)
+CALL WORKER("locker"; "TEST_Lock"; "Technician"; $x.technicianID; $locked; $release)
 $locked.wait(20)
 var $y : Object:=cs.Dispatch.me.schedule($w2; ds.Technician.get($x.technicianID); $x.startMin; $now; $me)
 TEST_Check($r; "conflict: a technician locked by another process"; ($locked.ok=True) && Not($y.success) && (Position("another user"; $y.message)>0); String($y.message))

@@ -171,6 +171,21 @@
 			"detail": "Published prices cannot be edited. Open a new draft version."
 		},
 		{
+			"name": "tariff: a refused fee leaves the draft unchanged",
+			"passed": true,
+			"detail": "Fees and free minutes cannot be negative."
+		},
+		{
+			"name": "tariff: published fees cannot be edited",
+			"passed": true,
+			"detail": "Published prices cannot be edited. Open a new draft version."
+		},
+		{
+			"name": "tariff: draft fees are stored",
+			"passed": true,
+			"detail": ""
+		},
+		{
 			"name": "tariff: overlapping bands block publication",
 			"passed": true,
 			"detail": "Weekday 20:00 is priced 2 times."
@@ -531,6 +546,11 @@
 			"detail": "460"
 		},
 		{
+			"name": "feeds: a record in use elsewhere keeps the whole stored copy",
+			"passed": true,
+			"detail": "Another session is using the stored copy; it is kept. Try again shortly."
+		},
+		{
 			"name": "feeds: an unreachable host is reported, not raised",
 			"passed": true,
 			"detail": "No response from https://example.invalid/none"
@@ -592,8 +612,8 @@
 		}
 	],
 	"failed": 0,
-	"startedAt": "2026-12-26T15:50:50.113Z",
-	"total": 118,
-	"passed": 118,
+	"startedAt": "2026-12-26T15:57:01.208Z",
+	"total": 122,
+	"passed": 122,
 	"version": "2103"
 }

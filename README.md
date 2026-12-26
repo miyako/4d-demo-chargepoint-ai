@@ -49,18 +49,19 @@ The tour has nine steps on real records; **Do it for me** performs each one.
 ```sh
 Scripts/test.sh
 ```
-Compiles, runs the acceptance tests on a new data file, then reopens it. `Scripts/capture.sh` drives the full 4D application: live API calls, PDFs, screenshots, posted input, reset and tour. `Scripts/launch.sh` starts it as a user would. Set `TOOL4D` or `FOURD_APP` if 4D is elsewhere.
+Compiles, runs the acceptance tests on a new data file, then reopens it. `Scripts/capture.sh` drives the full 4D application, with the screen unlocked and 4D left in front: live API calls, PDFs, screenshots, posted input, reset and tour. `Scripts/launch.sh` starts it as a user would. Set `TOOL4D` or `FOURD_APP` if 4D is elsewhere.
 
 | Check | Kind | Result | Evidence |
 |---|---|---|---|
 | Whole-project compile | compiler | no errors or warnings | [compile.json](Evidence/compile.json) |
-| Acceptance tests, fresh data | automated, headless | 118/118 | [test-results.json](Evidence/test-results.json) |
+| Acceptance tests, fresh data | automated, headless | 122/122 | [test-results.json](Evidence/test-results.json) |
 | Reopen the same data | automated, headless | 4/4 | [reopen-results.json](Evidence/reopen-results.json) |
 | Load every form | headless runtime | 8/8 | [forms.json](Evidence/forms.json) |
 | Form schema, form audits, language server, catalog DTD | static | pass; one advisory on the dialog's default button | 4D skills tools |
 | Live API calls | real runtime | 4/4 | [api-run.json](Evidence/api-run.json) |
 | PDFs | real runtime | 5 documents | [pdf-run.json](Evidence/pdf-run.json) |
-| Clicks, keyboard, reset and full tour | real window, posted by code | 9/9 | [gui-clicks.json](Evidence/gui-clicks.json) |
+| Clicks, keyboard, reset and full tour | real window, posted by code | 9/9 at commit `97a54e3` | [gui-clicks.json](Evidence/gui-clicks.json) |
+| Same, after the two later fixes | real window | reset and tour 5/5; clicks and keyboard **not confirmed** (screen was locked) | [gui-clicks-rerun.json](Evidence/gui-clicks-rerun.json) |
 | Normal launch, new and existing data | real runtime | window opens | observed, not recorded |
 | Dialogs, print preview, double-clicks | — | **not tested** | |
 | Windows, client/server, built application | — | **not tested** | |
@@ -70,17 +71,17 @@ Compiles, runs the acceptance tests on a new data file, then reopens it. `Script
 
 ## Tokens and work time
 <!-- metrics -->
-Model: Claude Opus 5.6 in Claude Code, one session, no subagents. Measured from the session transcript at 2026-12-26 15:53 UTC with [Scripts/usage.py](Scripts/usage.py).
+Model: Claude Opus 5.6 in Claude Code, one session, no subagents. Measured from the session transcript at 2026-12-26 16:01 UTC with [Scripts/usage.py](Scripts/usage.py).
 
 | Tokens | Whole session |
 |---|---:|
-| Input, uncached | 112 |
-| Input, written to cache | 626,395 |
-| Input, read from cache | 12,233,072 |
-| Output | 224,255 |
-| **Total** | **13,083,834** |
+| Input, uncached | 146 |
+| Input, written to cache | 770,543 |
+| Input, read from cache | 15,776,433 |
+| Output | 237,398 |
+| **Total** | **16,784,520** |
 
-**Work time:** about 42 minutes, including tool runs and excluding waits for the next instruction. The session covers a short OpenRouter check and the whole assignment.
+**Work time:** about 50 minutes, including tool runs and excluding waits for the next instruction. The session covers a short OpenRouter check and the whole assignment.
 
 Not counted: requests after the measurement, and the automatic summary of the conversation if the transcript does not log it.
 <!-- /metrics -->
@@ -89,15 +90,15 @@ Not counted: requests after the measurement, and the automatic summary of the co
 Three illustrations for the site and brochure were generated with Gemini Nano Banana 3 (`google/gemini-nano-banana-3`) through OpenRouter for US$0.14. Screenshots and PDFs come from the running application.
 
 ## 4D skills used
-From [miyako/skills](https://github.com/miyako/skills), `4d-skills` at commit `e7cbe3f`, read as reference files.
+From [miyako/skills](https://github.com/miyako/skills), `4d-skills` read as reference files: commit `e7cbe3f` during the build, then `e0f2ad7` for a review of the finished code. That review found two bugs, now fixed and tested: a data refresh ignored records locked by another session, and tariff fees were changed before they were checked.
 
 | Skill | Used for |
 |---|---|
 | `AGENTS.md` | routing between skills |
 | `4dform` | forms, list boxes, buttons, schema and audit scripts |
-| `4dcatalog` | catalog XML and DTD check |
+| `4dcatalog` | catalog XML, DTD and UUID checks |
 | `4dlang` | language pitfalls |
-| `4dorda` | partly read: queries, saving, locking |
+| `4dorda` | queries, saving, locking, null safety |
 | `4dlsp` | code diagnostics |
 
 Structure and some helper code follow the earlier demonstration [PortFlow](https://github.com/miyako/4d-demo-portflow-ai).

@@ -74,6 +74,21 @@ Function setBand($band : cs.TariffBandEntity; $fromHour : Integer; $toHour : Int
 	cs.Rating.me.forget($band.versionID)
 	return {success: $status.success; message: String($status.statusText)}
 
+// Sets the fees of a draft.
+Function setFees($v : cs.TariffVersionEntity; $sessionFee : Real; $idleFee : Real; $grace : Integer) : Object
+	$v.reload()
+	If ($v.status#"Draft")
+		return {success: False; message: "Published prices cannot be edited. Open a new draft version."}
+	End if
+	If ($sessionFee<0) || ($idleFee<0) || ($grace<0)
+		return {success: False; message: "Fees and free minutes cannot be negative."}
+	End if
+	$v.sessionFee:=Round($sessionFee; 2)
+	$v.idleFeePerMin:=Round($idleFee; 3)
+	$v.idleGraceMin:=$grace
+	var $status : Object:=$v.save()
+	return {success: $status.success; message: String($status.statusText)}
+
 // Every hour of both day kinds must be priced exactly once.
 Function coverageProblems($v : cs.TariffVersionEntity) : Collection
 	var $out : Collection:=[]
